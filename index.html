@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>NERV 1.0 — Department of Neurology, GMC Srinagar</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<script>tailwind.config={darkMode:"class",theme:{extend:{fontFamily:{head:["Manrope"],body:["Inter"]}}}}</script>
+<style>
+*{box-sizing:border-box;}
+.ms{font-family:'Material Symbols Outlined';font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;font-size:20px;line-height:1;display:inline-block;vertical-align:middle;}
+.msf{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;}
+body{font-family:'Inter',sans-serif;background:#f8fafc;color:#0f172a;overflow:hidden;height:100vh;}
+h1,h2,h3,h4{font-family:'Manrope',sans-serif;}
+
+.pg{display:none;position:fixed;inset:0;z-index:10;}
+.pg.on{display:block;}
+
+#pg-land{background:#ffffff;overflow-y:auto;}
+.land-nav{background:#ffffff;border-bottom:1px solid #e2e8f0;}
+.land-hero{background:linear-gradient(135deg,#f0fdf4 0%,#ffffff 50%,#f0fdfa 100%);}
+.login-card{background:#ffffff;border:1px solid #e2e8f0;box-shadow:0 20px 60px rgba(0,106,97,0.12),0 4px 16px rgba(0,0,0,0.06);}
+.role-btn{padding:12px;border-radius:10px;border:2px solid #e2e8f0;cursor:pointer;text-align:center;transition:all .18s;background:#f8fafc;color:#64748b;}
+.role-btn:hover{border-color:#0d9488;background:#f0fdfa;}
+.role-btn.sel{background:#0f172a;color:#fff;border-color:#0f172a;}
+.hero-brand{font-family:'Manrope',sans-serif;font-size:clamp(2rem,5vw,3.8rem);font-weight:900;line-height:1;letter-spacing:-0.05em;background:linear-gradient(135deg,#0f172a 0%,#0d9488 55%,#14b8a6 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero-tag{margin-top:10px;font-size:12px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:#0f766e;}
+.experts-card{background:#fff;border:1px solid #dbeafe;border-radius:18px;box-shadow:0 14px 36px rgba(15,23,42,.05);}
+.experts-mini{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;}
+
+.sidebar{width:240px;min-width:240px;flex-shrink:0;background:#ffffff;border-right:1px solid #e2e8f0;}
+.nav-lnk{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;cursor:pointer;transition:all .18s;color:#64748b;}
+.nav-lnk:hover{background:#f1f5f9;transform:translateX(2px);}
+.nav-lnk.on{background:#f0fdfa;color:#0d9488;border-left:3px solid #0d9488;}
+
+.vw{display:none;height:calc(100vh - 56px);overflow-y:auto;}
+.vw.on{display:block;}
+.vw::-webkit-scrollbar{width:4px;}
+.vw::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:2px;}
+
+.ov{display:none;position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:500;align-items:center;justify-content:center;}
+.ov.on{display:flex;}
+.mdl{transform:translateY(18px);opacity:0;transition:all .22s ease;}
+.ov.on .mdl{transform:translateY(0);opacity:1;}
+
+#sdrop{display:none;position:absolute;top:calc(100% + 8px);left:0;width:390px;background:#0f172a;border:1px solid #1e293b;border-radius:12px;z-index:200;overflow:hidden;box-shadow:0 24px 48px rgba(0,0,0,.5);}
+#sdrop.on{display:block;}
+
+.icd-row{padding:10px 14px;cursor:pointer;border-bottom:1px solid #f1f5f9;transition:background .12s;}
+.icd-row:hover{background:#f0fdf9;}
+.icd-row.picked{background:#ccfbf1;border-left:3px solid #0d9488;}
+
+.ttile{padding:8px 10px;border-radius:8px;border:2px solid #e2e8f0;cursor:pointer;transition:all .15s;font-size:11px;font-weight:600;display:flex;align-items:center;gap:6px;background:#f8fafc;color:#475569;}
+.ttile:hover{border-color:#0d9488;background:#f0fdf9;}
+
+.bc{border:2px solid #e2e8f0;border-radius:12px;padding:14px;cursor:pointer;transition:all .15s;}
+.bc:hover{border-color:#0d9488;background:#f0fdf9;}
+.bc.sel{border-color:#0d9488!important;background:#ccfbf1!important;}
+
+#pg-profile{background:#f8fafc;overflow-y:auto;}
+.tab-btn{padding:8px 16px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;text-transform:uppercase;letter-spacing:.06em;transition:all .15s;color:#64748b;border:none;background:transparent;}
+.tab-btn.on{background:#0f172a;color:#fff;}
+
+#pzone{display:none;}
+@media print{
+  body>*{visibility:hidden!important;}
+  #pzone{visibility:visible!important;display:block!important;position:fixed;inset:0;background:#fff;z-index:9999;padding:24px 30px;overflow:visible;}
+  #pzone *{visibility:visible!important;}
+}
+
+.badge-green{background:#dcfce7;color:#166534;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;text-transform:uppercase;}
+.badge-red{background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;text-transform:uppercase;}
+.badge-blue{background:#dbeafe;color:#1e40af;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;text-transform:uppercase;}
+.badge-gray{background:#f1f5f9;color:#475569;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;text-transform:uppercase;}
+
+#toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);z-index:9999;display:none;}
+.atab{padding:8px 14px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;text-transform:uppercase;transition:all .15s;color:#64748b;}
+.atab.on{background:#0f172a;color:#fff;}
+
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;}
+.hidden-soft{display:none;}
+.inv-tag{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border-radius:999px;font-size:10px;font-weight:800;text-transform:uppercase;border:1px solid transparent;}
+.inv-imaging{background:#dbeafe;color:#1d4ed8;border-color:#bfdbfe;}
+.inv-blood{background:#dcfce7;color:#15803d;border-color:#bbf7d0;}
+.inv-other{background:#ede9fe;color:#6d28d9;border-color:#ddd6fe;}
+.list-lite>div{padding:10px 0;border-bottom:1px solid #eef2f7;}
+.list-lite>div:last-child{border-bottom:none;}
+</style>
+</head>
+<body>
+
+<!-- LANDING PAGE -->
+<div id="pg-land" class="pg on">
+  <nav class="land-nav sticky top-0 z-50 flex justify-between items-center px-8 py-4">
+    <div class="flex items-center gap-8">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 bg-teal-700 rounded-lg flex items-center justify-center">
+          <span class="ms text-white text-base msf">neurology</span>
+        </div>
+        <span class="text-lg font-black tracking-tight text-slate-900" style="font-family:Manrope">NERV 1.0</span>
+      </div>
+      <div class="hidden md:flex gap-6 text-sm font-medium">
+        <a class="text-teal-700 border-b-2 border-teal-600 pb-0.5 font-bold cursor-pointer">Home</a>
+        <a class="text-slate-500 hover:text-slate-800 cursor-pointer transition-colors">Documentation</a>
+        <a class="text-slate-500 hover:text-slate-800 cursor-pointer transition-colors">Compliance</a>
+        <a class="text-slate-500 hover:text-slate-800 cursor-pointer transition-colors">Support</a>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <span class="text-xs text-slate-500 hidden md:block">GMC Srinagar · Neurology IPD</span>
+      <div class="w-8 h-8 bg-teal-50 border border-teal-200 rounded-full flex items-center justify-center"><span class="ms text-teal-700 text-base">account_circle</span></div>
+    </div>
+  </nav>
+
+  <section class="land-hero min-h-[calc(100vh-65px)] flex items-center relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-[600px] h-[600px] rounded-full opacity-20" style="background:radial-gradient(circle,#0d9488 0%,transparent 70%);transform:translate(30%,-20%);"></div>
+    <div class="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full opacity-10" style="background:radial-gradient(circle,#0d9488 0%,transparent 70%);transform:translate(-30%,30%);"></div>
+    <svg class="absolute inset-0 w-full h-full opacity-[0.03]" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#0d9488"/></pattern></defs><rect width="100%" height="100%" fill="url(#dots)"/></svg>
+
+    <div class="container mx-auto px-8 relative z-10 py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-50 border border-teal-200 text-teal-700 text-[11px] font-bold tracking-widest uppercase mb-6">
+            <span class="ms msf text-teal-600" style="font-size:14px">verified</span>ABDM Verified Ecosystem
+          </div>
+          <h1 class="text-5xl md:text-6xl font-black tracking-tight text-slate-900 leading-[1.05] mb-6">
+            Department of<br/>Neurology,<br/><span class="text-teal-700">GMC Srinagar</span>.
+          </h1>
+          <div class="mb-10">
+            <div class="hero-brand">NERV 1.0</div>
+            <div class="hero-tag">Neurology Electronic Records Vault</div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4">
+            <div class="p-4 bg-white border border-slate-200 rounded-xl shadow-sm">
+              <span class="ms text-teal-600 mb-2 block">sync_alt</span>
+              <p class="font-bold text-slate-800 text-xs uppercase tracking-wide mb-1">ABDM Sync</p>
+              <p class="text-[11px] text-slate-500">Nationwide patient health records.</p>
+            </div>
+            <div class="p-4 bg-white border border-slate-200 rounded-xl shadow-sm">
+              <span class="ms text-teal-600 mb-2 block">clinical_notes</span>
+              <p class="font-bold text-slate-800 text-xs uppercase tracking-wide mb-1">ICD-11</p>
+              <p class="text-[11px] text-slate-500">Full WHO-compliant ICD-11 coding.</p>
+            </div>
+            <div class="p-4 bg-white border border-slate-200 rounded-xl shadow-sm">
+              <span class="ms text-teal-600 mb-2 block">shield_lock</span>
+              <p class="font-bold text-slate-800 text-xs uppercase tracking-wide mb-1">Secure</p>
+              <p class="text-[11px] text-slate-500">Clinical-grade storage with audit trail.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-8 mt-10 pt-6 border-t border-slate-200">
+            <div><p class="text-2xl font-black text-slate-900">20</p><p class="text-xs text-slate-500 font-medium">IPD Beds</p></div>
+            <div><p class="text-2xl font-black text-teal-700">ICD-11</p><p class="text-xs text-slate-500 font-medium">WHO 2024</p></div>
+            <div><p class="text-2xl font-black text-slate-900">ABDM</p><p class="text-xs text-slate-500 font-medium">Compliant</p></div>
+          </div>
+        </div>
+
+        <div class="flex justify-center lg:justify-end">
+          <div class="login-card p-8 rounded-2xl w-full max-w-md">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-10 h-10 bg-teal-700 rounded-xl flex items-center justify-center"><span class="ms text-white msf">neurology</span></div>
+              <div>
+                <h2 class="text-xl font-black text-slate-900">Clinical Access</h2>
+                <p class="text-xs text-slate-500">Select role to initialize session</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 mb-5">
+              <div class="role-btn sel" id="role-doc" onclick="selRole('doctor')">
+                <span class="ms block mb-1" style="font-size:22px">medical_services</span>
+                <span class="text-[11px] font-black uppercase tracking-wide block">Doctor</span>
+              </div>
+              <div class="role-btn" id="role-adm" onclick="selRole('admin')">
+                <span class="ms block mb-1" style="font-size:22px">admin_panel_settings</span>
+                <span class="text-[11px] font-black uppercase tracking-wide block">Admin</span>
+              </div>
+            </div>
+
+            <div class="space-y-3 mb-4">
+              <div class="relative">
+                <span class="ms absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" style="font-size:18px">person</span>
+                <input id="l-user" type="text" placeholder="Clinical ID / Username" onkeydown="if(event.key==='Enter')doLogin()"
+                  class="w-full pl-10 pr-4 py-3 text-sm bg-slate-50 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all placeholder:text-slate-400"/>
+              </div>
+              <div class="relative">
+                <span class="ms absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" style="font-size:18px">lock</span>
+                <input id="l-pass" type="password" placeholder="Access Key / Password" onkeydown="if(event.key==='Enter')doLogin()"
+                  class="w-full pl-10 pr-4 py-3 text-sm bg-slate-50 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all placeholder:text-slate-400"/>
+              </div>
+            </div>
+
+            <div class="flex justify-between items-center text-xs mb-5">
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="rounded text-teal-600"/><span class="text-slate-500">Remember login</span></label>
+              <a class="text-teal-700 font-semibold hover:underline cursor-pointer">Forgot key?</a>
+            </div>
+
+            <button onclick="doLogin()" class="w-full bg-teal-700 text-white py-3.5 rounded-xl font-black text-sm tracking-widest uppercase shadow-lg shadow-teal-200 hover:bg-teal-600 active:scale-[.98] transition-all">
+              Authenticate Access
+            </button>
+            <p id="l-err" class="text-red-600 text-xs text-center mt-3 hidden font-medium"></p>
+
+            <div class="mt-5 p-3 bg-slate-50 rounded-lg border border-slate-200">
+              <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-1">Demo Credentials</p>
+              <p class="text-[11px] text-slate-600">Doctor: <span class="font-mono font-bold">doctor</span> / <span class="font-mono font-bold">doctor123</span></p>
+              <p class="text-[11px] text-slate-600">Admin: <span class="font-mono font-bold">admin</span> / <span class="font-mono font-bold">admin123</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12">
+        <div class="experts-card p-6">
+          <div class="grid grid-cols-1 lg:grid-cols-4 gap-4">
+            <div class="lg:col-span-1">
+              <p class="text-[11px] font-black uppercase tracking-[.22em] text-teal-700 mb-2">Head Subject Matter Expert</p>
+              <div class="experts-mini p-4">
+                <p class="text-lg font-black text-slate-900">Prof. (Dr) Bashir A. Sanaie</p>
+              </div>
+            </div>
+            <div class="lg:col-span-3">
+              <p class="text-[11px] font-black uppercase tracking-[.22em] text-slate-500 mb-2">Subject Matter Experts</p>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div class="experts-mini p-4">
+                  <p class="font-black text-slate-900">Dr Sheikh Hilal Ahmad</p>
+                  <p class="text-[11px] text-slate-500 mt-1">Assistant Professor Neurology</p>
+                </div>
+                <div class="experts-mini p-4">
+                  <p class="font-black text-slate-900">Dr Atif R. Kawoosa</p>
+                  <p class="text-[11px] text-slate-500 mt-1">Assistant Professor Neurology</p>
+                </div>
+                <div class="experts-mini p-4">
+                  <p class="font-black text-slate-900">Dr Tanveer Hassan</p>
+                  <p class="text-[11px] text-slate-500 mt-1">Consultant Neurology</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<!-- DASHBOARD -->
+<div id="pg-dash" class="pg">
+<div class="flex h-screen overflow-hidden">
+  <aside class="sidebar flex flex-col p-3 gap-1 h-screen overflow-y-auto">
+    <div class="px-3 py-4 mb-3 flex items-center gap-3 border-b border-slate-100 pb-5">
+      <div class="w-9 h-9 bg-slate-900 rounded-lg flex items-center justify-center"><span class="ms text-white">neurology</span></div>
+      <div><div class="font-black text-slate-900 text-sm leading-tight">NERV IPD</div><div class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Neurology Dept</div></div>
+    </div>
+    <nav class="flex flex-col gap-1 flex-1">
+      <div class="nav-lnk on" id="nl-dash" onclick="sw('dash')"><span class="ms" style="font-size:18px">dashboard</span><span>Dashboard</span></div>
+      <div class="nav-lnk" id="nl-reg" onclick="sw('reg')"><span class="ms" style="font-size:18px">person_add</span><span>Registration</span></div>
+      <div class="nav-lnk" id="nl-notes" onclick="openNotesModal()"><span class="ms" style="font-size:18px">note_add</span><span>Add Notes</span></div>
+      <div class="nav-lnk" id="nl-dis" onclick="openDischarge()"><span class="ms" style="font-size:18px">exit_to_app</span><span>Discharge</span></div>
+      <div class="nav-lnk" id="nl-logs" onclick="sw('logs')"><span class="ms" style="font-size:18px">terminal</span><span>Admin Logs</span></div>
+    </nav>
+    <div class="border-t border-slate-100 pt-3 mt-auto flex flex-col gap-1">
+      <div class="nav-lnk"><span class="ms" style="font-size:18px">help</span><span>Help Center</span></div>
+      <div class="nav-lnk" style="color:#ef4444" onclick="doLogout()"><span class="ms" style="font-size:18px">logout</span><span>Logout</span></div>
+    </div>
+  </aside>
+
+  <div class="flex-1 flex flex-col overflow-hidden">
+    <header class="bg-slate-950 text-white flex justify-between items-center px-5 py-3 h-14 shrink-0">
+      <div class="flex items-center gap-6">
+        <span class="font-black text-base tracking-tight uppercase" style="font-family:Manrope">NERV 1.0</span>
+        <nav class="hidden lg:flex gap-5 text-sm">
+          <a class="border-b-2 border-teal-500 pb-0.5 text-white font-semibold">Overview</a>
+          <a class="text-slate-400 hover:text-white cursor-pointer font-medium transition-colors">Labs</a>
+          <a class="text-slate-400 hover:text-white cursor-pointer font-medium transition-colors">Pharmacy</a>
+        </nav>
+      </div>
+
+      <div class="relative hidden md:block" id="swrap">
+        <div class="flex items-center bg-slate-900 rounded-full w-80 focus-within:ring-1 focus-within:ring-teal-500 overflow-hidden">
+          <button onclick="tSD()" class="flex items-center gap-1 pl-3 pr-2 py-2 text-teal-400 text-[11px] font-bold uppercase border-r border-slate-700 whitespace-nowrap hover:text-teal-300 shrink-0">
+            <span class="ms text-sm" id="sf-icon">tune</span><span id="sf-lbl">All</span><span class="ms text-xs">expand_more</span>
+          </button>
+          <div class="flex-1 flex items-center pl-2">
+            <span class="ms text-slate-500 text-sm">search</span>
+            <input id="sinp" oninput="runSearch(this.value)" onkeydown="if(event.key==='Escape')document.getElementById('sdrop').classList.remove('on')" placeholder="Global Patient Search…" class="bg-transparent border-none pl-2 pr-3 py-2 text-xs w-full outline-none placeholder:text-slate-500 text-white"/>
+          </div>
+        </div>
+        <div id="sdrop">
+          <div class="px-4 pt-4 pb-3 border-b border-slate-800">
+            <p class="text-[10px] font-black uppercase tracking-widest text-slate-500 mb-2">Search By</p>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="setSF(event,'all','All','search')" class="sfc bg-teal-700 text-white px-3 py-1 rounded-full text-[11px] font-bold uppercase">All</button>
+              <button onclick="setSF(event,'icd','ICD-11','clinical_notes')" class="sfc bg-slate-800 text-slate-300 hover:bg-teal-700 hover:text-white px-3 py-1 rounded-full text-[11px] font-bold uppercase transition-colors">ICD Code</button>
+              <button onclick="setSF(event,'pmjay','PMJAY','health_and_safety')" class="sfc bg-slate-800 text-slate-300 hover:bg-teal-700 hover:text-white px-3 py-1 rounded-full text-[11px] font-bold uppercase transition-colors">PMJAY</button>
+              <button onclick="setSF(event,'id','Patient ID','tag')" class="sfc bg-slate-800 text-slate-300 hover:bg-teal-700 hover:text-white px-3 py-1 rounded-full text-[11px] font-bold uppercase transition-colors">ID</button>
+              <button onclick="setSF(event,'pin','PIN Code','pin_drop')" class="sfc bg-slate-800 text-slate-300 hover:bg-teal-700 hover:text-white px-3 py-1 rounded-full text-[11px] font-bold uppercase transition-colors">PIN</button>
+              <button onclick="setSF(event,'date','Date','calendar_month')" class="sfc bg-slate-800 text-slate-300 hover:bg-teal-700 hover:text-white px-3 py-1 rounded-full text-[11px] font-bold uppercase transition-colors">Date</button>
+            </div>
+          </div>
+          <div id="date-opts" class="hidden px-4 py-3 border-b border-slate-800 flex-col gap-1">
+            <p class="text-[10px] font-black uppercase text-slate-500 mb-1">Admitted</p>
+            <button onclick="doDateF('week','This Week')" class="w-full text-left px-3 py-2 rounded text-xs text-slate-300 hover:bg-slate-800 flex items-center gap-2"><span class="ms text-sm text-teal-400">date_range</span>This Week</button>
+            <button onclick="doDateF('month','This Month')" class="w-full text-left px-3 py-2 rounded text-xs text-slate-300 hover:bg-slate-800 flex items-center gap-2"><span class="ms text-sm text-teal-400">calendar_month</span>This Month</button>
+            <button onclick="doDateF('year','This Year')" class="w-full text-left px-3 py-2 rounded text-xs text-slate-300 hover:bg-slate-800 flex items-center gap-2"><span class="ms text-sm text-teal-400">calendar_today</span>This Year</button>
+          </div>
+          <div id="sres" class="max-h-52 overflow-y-auto"></div>
+          <p class="px-4 py-2 text-[10px] text-slate-500" id="shint">Search all patient fields.</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <span class="hidden xl:block text-xs font-bold px-3 py-1 bg-teal-900/40 text-teal-400 rounded-full border border-teal-800/50" id="hdr-role">Doctor (Neurology)</span>
+        <button class="hover:bg-slate-800 p-1.5 rounded-full relative"><span class="ms">notifications</span><span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full border border-black"></span></button>
+        <button class="hover:bg-slate-800 p-1.5 rounded-full"><span class="ms">settings</span></button>
+        <div class="w-8 h-8 rounded-full bg-teal-700 flex items-center justify-center text-white text-xs font-black cursor-pointer" id="hdr-av" onclick="showToast('Session','Logged in as '+curUser)">DR</div>
+      </div>
+    </header>
+
+    <div id="vw-dash" class="vw on">
+      <div class="p-5 space-y-5 max-w-screen-2xl mx-auto">
+        <div class="grid grid-cols-3 gap-4">
+          <div class="card p-5 flex justify-between items-start">
+            <div><p class="text-[10px] font-black uppercase tracking-widest text-slate-500 mb-1">Total Patients</p><p class="text-3xl font-black text-slate-900" id="s-tot">0</p><p class="text-[10px] text-teal-600 font-bold mt-1 flex items-center gap-1"><span class="ms msf" style="font-size:14px">trending_up</span><span id="s-occ">0%</span></p></div>
+            <div class="w-11 h-11 bg-slate-900 rounded-xl flex items-center justify-center text-white"><span class="ms">groups</span></div>
+          </div>
+          <div class="card p-5 flex justify-between items-start">
+            <div><p class="text-[10px] font-black uppercase tracking-widest text-slate-500 mb-1">Total Capacity</p><p class="text-3xl font-black text-slate-900">20</p><div class="mt-2 w-24 h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="bg-teal-600 h-full transition-all" id="cap-bar" style="width:0%"></div></div></div>
+            <div class="w-11 h-11 bg-teal-50 rounded-xl flex items-center justify-center text-teal-700"><span class="ms">bed</span></div>
+          </div>
+          <div class="card p-5 flex justify-between items-start">
+            <div><p class="text-[10px] font-black uppercase tracking-widest text-slate-500 mb-1">ABDM Sync Rate</p><p class="text-3xl font-black text-slate-900">100%</p><p class="text-[10px] text-teal-600 font-bold mt-1 flex items-center gap-1"><span class="ms msf" style="font-size:14px">check_circle</span>All records synced</p></div>
+            <div class="w-11 h-11 bg-slate-50 rounded-xl flex items-center justify-center text-slate-600"><span class="ms">sync</span></div>
+          </div>
+        </div>
+
+        <div class="flex flex-col xl:flex-row gap-5">
+          <div class="xl:w-[65%] space-y-3">
+            <div class="flex items-end justify-between">
+              <div><h3 class="text-xl font-black text-slate-900">Patient Census</h3><p class="text-slate-500 text-sm">Real-time IPD neurology cases — click a row to open patient profile</p></div>
+              <div class="flex gap-2">
+                <button class="bg-slate-100 px-3 py-2 rounded-lg text-xs font-bold uppercase flex items-center gap-1 hover:bg-slate-200 transition-colors"><span class="ms" style="font-size:16px">filter_list</span>Filter</button>
+                <button onclick="sw('reg')" class="bg-teal-700 text-white px-3 py-2 rounded-lg text-xs font-bold uppercase flex items-center gap-1 hover:bg-teal-600 transition-colors"><span class="ms" style="font-size:16px">add</span>New Entry</button>
+              </div>
+            </div>
+            <div class="card overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full border-collapse">
+                  <thead><tr class="bg-slate-50 border-b border-slate-200">
+                    <th class="px-4 py-3 text-left text-[10px] font-black uppercase tracking-widest text-slate-500">Patient</th>
+                    <th class="px-4 py-3 text-left text-[10px] font-black uppercase tracking-widest text-slate-500">Bed</th>
+                    <th class="px-4 py-3 text-left text-[10px] font-black uppercase tracking-widest text-slate-500">ICD-11 Diagnosis</th>
+                    <th class="px-4 py-3 text-left text-[10px] font-black uppercase tracking-widest text-slate-500">Status</th>
+                    <th class="px-4 py-3 text-right text-[10px] font-black uppercase tracking-widest text-slate-500">ABDM</th>
+                  </tr></thead>
+                  <tbody id="ct-body" class="divide-y divide-slate-100"></tbody>
+                </table>
+              </div>
+              <div class="bg-slate-50 px-4 py-3 flex items-center justify-between border-t border-slate-200">
+                <p class="text-[10px] font-bold uppercase tracking-widest text-slate-500" id="ct-cnt">0 patients</p>
+                <div class="flex gap-1">
+                  <button class="p-1 hover:bg-slate-200 rounded"><span class="ms" style="font-size:16px">chevron_left</span></button>
+                  <button class="p-1 hover:bg-slate-200 rounded"><span class="ms" style="font-size:16px">chevron_right</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="xl:w-[35%] space-y-4">
+            <div class="bg-slate-900 text-white p-5 rounded-xl">
+              <p class="text-[10px] font-black uppercase tracking-[.2em] text-slate-400 mb-4">Critical Dept. Status</p>
+              <div class="space-y-3">
+                <div class="flex justify-between text-xs"><span class="text-slate-300">Bed Occupancy</span><span class="font-bold" id="occ-txt">0/20</span></div>
+                <div class="w-full h-1.5 bg-slate-800 rounded-full"><div class="bg-teal-400 h-full rounded-full transition-all" id="occ-bar" style="width:0%"></div></div>
+                <div class="flex justify-between text-xs mt-1"><span class="text-slate-300">Staff Response Time</span><span class="font-bold text-teal-400">4m 12s Avg</span></div>
+              </div>
+              <div class="mt-4 flex items-center gap-3 bg-slate-800/60 p-3 rounded-xl">
+                <div class="p-1.5 bg-red-500/20 rounded-lg"><span class="ms text-red-400" style="font-size:18px">warning</span></div>
+                <div><p class="text-xs font-bold">System Maintenance</p><p class="text-[10px] text-slate-400">ABDM sync offline at 23:00 IST</p></div>
+              </div>
+            </div>
+            <div class="card p-4">
+              <div class="flex items-center justify-between mb-3"><p class="text-[10px] font-black uppercase tracking-widest text-slate-500">EEG Monitor (Live)</p><span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span></div>
+              <div class="aspect-video bg-slate-950 rounded-lg relative overflow-hidden">
+                <div class="absolute inset-0 p-4 flex flex-col justify-around">
+                  <div class="h-0.5 bg-teal-500/20 w-full relative"><div class="absolute left-0 h-full bg-teal-400 w-2/5 rounded-full" style="box-shadow:0 0 8px #2dd4bf"></div></div>
+                  <div class="h-0.5 bg-teal-500/20 w-full relative"><div class="absolute left-1/6 h-full bg-teal-400 w-3/5 rounded-full" style="box-shadow:0 0 8px #2dd4bf"></div></div>
+                  <div class="h-0.5 bg-teal-500/20 w-full relative"><div class="absolute left-1/3 h-full bg-teal-400 w-1/5 rounded-full" style="box-shadow:0 0 8px #2dd4bf"></div></div>
+                </div>
+                <div class="absolute bottom-2 left-3 text-[9px] font-bold text-slate-500">LIVE FEED: BED B-01</div>
+              </div>
+            </div>
+            <div class="space-y-2">
+              <p class="text-[10px] font-black uppercase tracking-widest text-slate-500">Department Activity</p>
+              <div class="card p-3 flex gap-3"><div class="w-1 bg-teal-600 rounded-full shrink-0"></div><div><p class="text-xs font-bold">Lab Results Uploaded</p><p class="text-[10px] text-slate-500">MRI Results for Bed B-04 ready.</p><span class="text-[9px] text-slate-400">3 mins ago</span></div></div>
+              <div class="card p-3 flex gap-3"><div class="w-1 bg-slate-300 rounded-full shrink-0"></div><div><p class="text-xs font-bold">Shift Handover Done</p><p class="text-[10px] text-slate-500">Night briefed morning shift.</p><span class="text-[9px] text-slate-400">45 mins ago</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REGISTRATION -->
+    <div id="vw-reg" class="vw">
+      <div class="p-5 max-w-screen-xl mx-auto pb-20">
+        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 border-b border-slate-200 pb-5 mb-5">
+          <div>
+            <span class="text-[10px] font-bold text-teal-700 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded-full uppercase tracking-wider">New Admission</span>
+            <h2 class="text-2xl font-black text-slate-900 mt-1">Patient Registration</h2>
+            <p class="text-slate-500 text-sm">Accurate demographic and clinical baseline data.</p>
+          </div>
+          <div class="bg-slate-900 text-white p-4 rounded-xl flex items-center gap-4 min-w-[240px]">
+            <div><p class="text-[9px] text-slate-400 uppercase font-bold tracking-[.2em]">Auto-Generated ID</p><p class="text-xl font-black font-mono tracking-widest mt-1" id="rid">N1-2025-00943</p></div>
+            <span class="ms text-teal-400 text-3xl">qr_code_2</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+          <div class="lg:col-span-3 space-y-5">
+            <section class="card p-5">
+              <h3 class="font-black text-base text-slate-900 mb-4 flex items-center gap-2"><span class="ms text-teal-600">badge</span>Demographics</h3>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div><label class="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-1">First Name</label><input id="r-fname" oninput="updPrev()" type="text" placeholder="First name" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-teal-500"/></div>
+                <div><label class="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-1">Middle Name</label><input id="r-mname" oninput="updPrev()" type="text" placeholder="Middle name" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-teal-500"/></div>
+                <div><label class="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-1">Last Name</label><input id="r-lname" oninput="updPrev()" type="text" placeholder="Last name" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-teal-500"/></div>
+
+                <div><label class="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-1">Date of Birth</label><input id="r-dob" type="date" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-teal-500"/></div>
+                <div><label class="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-1">Sex</label><select id="r-sex" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-teal-500"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+                <div><label class="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-1">Contact</label><input id="r-ph" type="tel" placeholder="+91 XXXXX XXXXX" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-teal-500"/></div>
+
+                <div class="md:col-span-3"><label class="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-1">PMJAY No.</label><input id="r-pmjay" type="text" placeholder="If applicable" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-teal-500"/></div>
+
+                <div><label class="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-1">House No.</label><input id="r-house" type="text" placeholder="HOUSE NO" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-teal-500"/></div>
+                <div><label class="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-1">Village</label><input id="r-village" type="text" placeholder="VILLAGE" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-teal-500"/></div>
+                <div><label class="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-1">Tehsil</label><input id="r-tehsil" type="text" placeholder="Tehsil" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-teal-500"/></div>
+
+                <div>
+                  <label class="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-1">District</label>
+                  <select id="r-district" onchange="toggleDistrictOther()" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-teal-500">
+                    <option value="">Select District</option>
+                    <option>Anantnag</option><option>Bandipora</option><option>Baramulla</option><option>Budgam</option><option>Doda</option><option>Ganderbal</option><option>Jammu</option><option>Kathua</option><option>Kishtwar</option><option>Kulgam</option><option>Kupwara</option><option>Poonch</option><option>Pulwama</option><option>Rajouri</option><option>Ramban</option><option>Reasi</option><option>Samba</option><option>Shopian</option><option>Srinagar</option><option>Udhampur</option><option>Kargil</option><option>Leh</option><option>Other</option>
+                  </select>
+                </div>
+                <div id="district-other-wrap" class="hidden-soft">
+                  <label class="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-1">Manual District</label>
+                  <input id="r-district-other" type="text" placeholder="Enter district manually" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-teal-500"/>
+                </div>
+                <div>
+                  <label class="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-1">PIN Code</label>
+                  <select id="r-pin" onchange="togglePinOther();updPrev();" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-teal-500">
+                    <option value="">Select PIN Code</option>
+                    <option>180001</option><option>180002</option><option>180003</option><option>180004</option><option>180005</option><option>180006</option><option>180007</option><option>180008</option><option>180009</option><option>180010</option><option>180011</option><option>180012</option>
+                    <option>181101</option><option>181102</option><option>181111</option><option>181121</option><option>181122</option><option>181123</option><option>181131</option><option>181132</option><option>181133</option><option>181141</option><option>181143</option><option>181145</option><option>181201</option><option>181202</option><option>181203</option><option>181204</option><option>181206</option>
+                    <option>182101</option><option>182104</option><option>182121</option><option>182122</option><option>182124</option><option>182125</option><option>182126</option><option>182128</option><option>182141</option><option>182143</option><option>182144</option><option>182145</option><option>182146</option><option>182147</option><option>182148</option><option>182161</option><option>182201</option><option>182202</option><option>182203</option><option>182204</option><option>182205</option><option>182206</option><option>182221</option><option>182301</option>
+                    <option>184101</option><option>184102</option><option>184103</option><option>184104</option><option>184120</option><option>184121</option><option>184141</option><option>184142</option><option>184143</option><option>184144</option><option>184145</option><option>184148</option>
+                    <option>190001</option><option>190002</option><option>190003</option><option>190004</option><option>190005</option><option>190006</option><option>190007</option><option>190008</option><option>190009</option><option>190010</option><option>190011</option><option>190012</option><option>190014</option><option>190015</option><option>190017</option><option>190018</option><option>190019</option>
+                    <option>191101</option><option>191111</option><option>191112</option><option>191113</option><option>191121</option><option>191131</option><option>191132</option><option>191201</option><option>191202</option><option>191203</option><option>191301</option><option>191302</option>
+                    <option>192101</option><option>192102</option><option>192121</option><option>192122</option><option>192123</option><option>192124</option><option>192125</option><option>192126</option><option>192127</option><option>192129</option><option>192201</option><option>192202</option><option>192210</option><option>192211</option><option>192212</option><option>192221</option><option>192230</option><option>192231</option><option>192232</option><option>192233</option><option>192301</option><option>192302</option><option>192303</option>
+                    <option>193101</option><option>193103</option><option>193108</option><option>193109</option><option>193121</option><option>193122</option><option>193123</option><option>193124</option><option>193125</option><option>193201</option><option>193202</option><option>193222</option><option>193223</option><option>193224</option><option>193225</option><option>193301</option><option>193302</option><option>193303</option><option>193401</option><option>193402</option><option>193403</option><option>193404</option><option>193411</option>
+                    <option>194101</option><option>194102</option><option>194103</option><option>194104</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div id="pin-other-wrap" class="hidden-soft">
+                  <label class="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-1">Manual PIN Code</label>
+                  <input id="r-pin-other" type="text" placeholder="Enter PIN code manually" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-teal-500"/>
+                </div>
+              </div>
+            </section>
+
+            <section class="card p-5">
+              <h3 class="font-black text-base text-slate-900 mb-4 flex items-center gap-2"><span class="ms text-teal-600">history_edu</span>Clinical Baseline</h3>
+              <div class="space-y-4">
+                <div><label class="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-1">History</label><textarea id="r-history" rows="3" placeholder="Enter history..." class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-teal-500 resize-none"></textarea></div>
+                <div><label class="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-1">Examination</label><textarea id="r-exam" rows="3" placeholder="Enter examination findings..." class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-teal-500 resize-none"></textarea></div>
+              </div>
+            </section>
+
+            <section class="card p-5">
+              <div class="flex justify-between items-center mb-4">
+                <h3 class="font-black text-base text-slate-900 flex items-center gap-2"><span class="ms text-teal-600">clinical_notes</span>ICD-11 Diagnosis</h3>
+                <span class="text-[10px] bg-slate-100 px-2 py-1 rounded text-slate-500 font-bold">WHO 2024-01</span>
+              </div>
+              <div class="relative mb-3">
+                <span class="ms absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+                <input id="icd-q" type="text" placeholder="Search disease or ICD-11 code (e.g. epilepsy, stroke, 8A00)…" oninput="icdSearch(this.value)" class="w-full bg-slate-50 border border-slate-200 rounded-lg pl-9 pr-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-teal-500 placeholder:text-slate-300"/>
+              </div>
+              <div id="icd-bc" class="hidden mb-3 p-2 bg-teal-50 border border-teal-100 rounded-lg text-[11px] flex items-center gap-1 flex-wrap"></div>
+              <div id="icd-list" class="bg-slate-50 border border-slate-200 rounded-lg overflow-hidden max-h-60 overflow-y-auto">
+                <div class="px-4 py-10 text-center text-sm text-slate-400">Search above to find ICD-11 diagnoses</div>
+              </div>
+              <div id="icd-sel" class="hidden mt-3 p-3 bg-teal-50 border border-teal-200 rounded-xl">
+                <div class="flex justify-between items-start gap-2">
+                  <div class="flex gap-2 items-start flex-1">
+                    <span class="ms msf text-teal-600 mt-0.5" style="font-size:18px">check_circle</span>
+                    <div>
+                      <p class="text-[10px] font-black uppercase text-teal-700 mb-1">Selected Diagnosis</p>
+                      <div class="flex items-center gap-2 flex-wrap"><span class="font-mono text-sm font-black text-teal-900 bg-teal-100 border border-teal-300 px-2 py-0.5 rounded" id="icd-sc">—</span><span class="text-sm font-bold" id="icd-sn">—</span></div>
+                      <p class="text-[10px] text-teal-700 mt-1" id="icd-sd">—</p>
+                      <p class="text-[10px] text-slate-500 mt-0.5" id="icd-sp">—</p>
+                    </div>
+                  </div>
+                  <button onclick="clrIcd()" class="text-teal-600 hover:text-teal-900"><span class="ms" style="font-size:18px">close</span></button>
+                </div>
+              </div>
+
+              <div class="mt-4">
+                <label class="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-1">Provisional Diagnosis</label>
+                <textarea id="r-prov" rows="2" placeholder="Enter provisional diagnosis..." class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-teal-500 resize-none"></textarea>
+              </div>
+            </section>
+
+            <section class="card p-5">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-black text-base text-slate-900 flex items-center gap-2"><span class="ms text-teal-600">biotech</span>Investigations &amp; Tests</h3>
+                <span class="text-[10px] bg-teal-50 text-teal-700 border border-teal-200 px-2 py-1 rounded font-bold uppercase">Repeat Entries Allowed</span>
+              </div>
+              <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">Click to add investigation row</p>
+              <div id="tgrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-4"></div>
+              <div id="tcards" class="space-y-3"></div>
+              <p id="no-t" class="text-[11px] text-slate-400 italic text-center py-3">No investigations added yet.</p>
+            </section>
+
+            <section class="card p-5">
+              <h3 class="font-black text-base text-slate-900 mb-4 flex items-center gap-2"><span class="ms text-teal-600">history</span>Recently Registered</h3>
+              <table class="w-full text-left">
+                <thead><tr class="bg-slate-50"><th class="px-3 py-2 text-[10px] font-bold text-slate-500 uppercase">Name</th><th class="px-3 py-2 text-[10px] font-bold text-slate-500 uppercase">ID</th><th class="px-3 py-2 text-[10px] font-bold text-slate-500 uppercase">Bed</th><th class="px-3 py-2 text-[10px] font-bold text-slate-500 uppercase">Status</th></tr></thead>
+                <tbody id="rrec" class="divide-y divide-slate-100 text-sm"></tbody>
+              </table>
+            </section>
+          </div>
+
+          <div class="lg:col-span-2 space-y-4">
+            <section class="bg-slate-50 card p-5">
+              <h3 class="font-black text-base text-slate-900 mb-4 flex items-center gap-2"><span class="ms text-teal-600">meeting_room</span>Allocation</h3>
+              <div class="space-y-4">
+                <div><label class="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-1">Date of Admission</label><input id="r-admit" type="date" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-teal-500"/></div>
+                <div><label class="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-1">Bed Number (1–20)</label>
+                  <select id="r-bed" onchange="updPrev()" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-teal-500">
+                    <option value="">Select Bed</option>
+                    <option>B-01</option><option>B-02</option><option>B-03</option><option>B-04</option><option>B-05</option>
+                    <option>B-06</option><option>B-07</option><option>B-08</option><option>B-09</option><option>B-10</option>
+                    <option>B-11</option><option>B-12</option><option>B-13</option><option>B-14</option><option>B-15</option>
+                    <option>B-16</option><option>B-17</option><option>B-18</option><option>B-19</option><option>B-20</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-1">Referral Source</label>
+                  <select id="r-ref" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-teal-500">
+                    <option value="">Select</option>
+                    <option>Emergency / Casualty</option>
+                    <option>OPD Referral</option>
+                    <option>External Transfer</option>
+                    <option>Direct Admission</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-1">Consultant Incharge</label>
+                  <select id="r-consultant" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-teal-500">
+                    <option value="">Select Consultant</option>
+                    <option>Dr Sheikh Hilal Ahmad</option>
+                    <option>Dr Atif R. Kawoosa</option>
+                    <option>Dr Tanveer Hassan</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-1">Upper HOD</label>
+                  <div class="w-full bg-slate-100 border border-slate-200 rounded-lg px-3 py-3 text-sm font-bold text-slate-700" id="r-hod-fixed">Prof. (Dr) Bashir A. Sanaie</div>
+                </div>
+              </div>
+            </section>
+
+            <section class="card p-5">
+              <h3 class="font-black text-base text-slate-900 mb-4 flex items-center gap-2"><span class="ms text-teal-600">upload_file</span>Attachments &amp; Notes</h3>
+              <div class="border-2 border-dashed border-slate-300 rounded-xl p-5 text-center cursor-pointer hover:border-teal-500 hover:bg-teal-50 transition-all group mb-3">
+                <span class="ms text-slate-300 group-hover:text-teal-500 text-3xl block mb-1 transition-colors">cloud_upload</span>
+                <p class="text-xs font-bold text-slate-400">Drop referral letters / DICOM</p>
+                <p class="text-[10px] text-slate-300">PDF, JPG (Max 50MB)</p>
+              </div>
+              <label class="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-1">Clinical Intake Notes</label>
+              <textarea id="r-notes" rows="4" placeholder="Triage observations…" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-teal-500 resize-none placeholder:text-slate-300"></textarea>
+            </section>
+
+            <section class="bg-slate-900 text-white rounded-xl p-5">
+              <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-3">Preview</p>
+              <div class="space-y-2 text-xs border-b border-slate-800 pb-4 mb-4">
+                <div class="flex justify-between"><span class="text-slate-400">ID</span><span class="font-mono font-bold" id="pv-id">—</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">Name</span><span class="font-semibold" id="pv-name">—</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">Bed</span><span class="font-semibold" id="pv-bed">—</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">Consultant</span><span class="font-semibold" id="pv-cons">—</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">PIN</span><span class="font-semibold" id="pv-pin">—</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">ICD-11</span><span class="font-mono font-bold text-teal-400" id="pv-icd">—</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">Investigations</span><span id="pv-tests">0</span></div>
+              </div>
+              <button onclick="saveReg()" class="w-full bg-teal-600 text-white py-3 rounded-lg font-black text-sm uppercase tracking-wider hover:bg-teal-500 transition-colors flex items-center justify-center gap-2 mb-2"><span class="ms" style="font-size:18px">save</span>Register Patient</button>
+              <button onclick="sw('dash')" class="w-full bg-white/10 text-white py-2.5 rounded-lg font-bold text-sm hover:bg-white/20 transition-colors">Cancel</button>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOGS VIEW -->
+    <div id="vw-logs" class="vw">
+      <div class="p-5 max-w-4xl mx-auto">
+        <h2 class="text-2xl font-black text-slate-900 mb-4">Admin Logs</h2>
+        <div class="card overflow-hidden">
+          <div class="bg-slate-50 px-4 py-3 border-b border-slate-200"><p class="text-[10px] font-black uppercase tracking-widest text-slate-500">System Activity</p></div>
+          <div id="log-list" class="divide-y divide-slate-100"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- PATIENT PROFILE -->
+<div id="pg-profile" class="pg">
+  <div class="h-screen overflow-y-auto">
+    <div class="bg-white border-b border-slate-200 px-6 py-4 flex items-center gap-4 sticky top-0 z-10">
+      <button onclick="showPage('dash')" class="flex items-center gap-2 text-teal-700 font-bold text-sm hover:text-teal-900 transition-colors">
+        <span class="ms" style="font-size:20px">arrow_back</span>Back to Dashboard
+      </button>
+      <span class="text-slate-300">|</span>
+      <span class="text-slate-500 text-sm" id="prof-breadcrumb">Patient Profile</span>
+    </div>
+    <div class="p-6 max-w-screen-xl mx-auto pb-16">
+      <div class="card p-6 mb-5">
+        <div class="flex flex-col md:flex-row md:items-start gap-5">
+          <div class="w-16 h-16 rounded-2xl bg-slate-900 flex items-center justify-center text-white text-2xl font-black flex-shrink-0" id="prof-av">—</div>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h2 class="text-2xl font-black text-slate-900" id="prof-name">—</h2>
+                <p class="text-slate-500 text-sm mt-0.5" id="prof-sub">—</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="prof-status-badge" class="badge-green">Active</span>
+                <button onclick="openNotesModal(currentProfIdx)" class="bg-teal-700 text-white px-4 py-2 rounded-lg text-xs font-bold uppercase flex items-center gap-1 hover:bg-teal-600 transition-colors"><span class="ms" style="font-size:16px">note_add</span>Add Note / Test</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mt-4">
+              <div><p class="text-[10px] text-slate-400 uppercase font-bold">NERV ID</p><p class="text-sm font-black font-mono" id="prof-id">—</p></div>
+              <div><p class="text-[10px] text-slate-400 uppercase font-bold">Bed</p><p class="text-sm font-black" id="prof-bed">—</p></div>
+              <div><p class="text-[10px] text-slate-400 uppercase font-bold">Admitted</p><p class="text-sm font-black" id="prof-admit">—</p></div>
+              <div><p class="text-[10px] text-slate-400 uppercase font-bold">PMJAY</p><p class="text-sm font-black" id="prof-pmjay">—</p></div>
+              <div><p class="text-[10px] text-slate-400 uppercase font-bold">PIN</p><p class="text-sm font-black" id="prof-pin">—</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-5 mb-5 bg-teal-50 border-teal-200">
+        <p class="text-[10px] font-black uppercase tracking-widest text-teal-600 mb-2">ICD-11 Principal Diagnosis</p>
+        <div class="flex items-start gap-3">
+          <span class="font-mono text-sm font-black text-teal-900 bg-teal-100 border border-teal-300 px-2 py-1 rounded" id="prof-icd-code">—</span>
+          <div>
+            <p class="font-black text-slate-900" id="prof-icd-name">—</p>
+            <p class="text-[11px] text-slate-600 mt-0.5" id="prof-icd-detail">—</p>
+            <p class="text-[10px] text-teal-600 mt-1 font-medium" id="prof-icd-path">—</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+        <div class="card p-4">
+          <p class="text-[10px] text-slate-400 uppercase font-bold mb-1">Consultant Incharge</p>
+          <p class="font-black text-slate-900" id="prof-consultant">—</p>
+        </div>
+        <div class="card p-4">
+          <p class="text-[10px] text-slate-400 uppercase font-bold mb-1">Upper HOD</p>
+          <p class="font-black text-slate-900" id="prof-hod">—</p>
+        </div>
+        <div class="card p-4">
+          <p class="text-[10px] text-slate-400 uppercase font-bold mb-1">Provisional Diagnosis</p>
+          <p class="font-black text-slate-900" id="prof-prov">—</p>
+        </div>
+      </div>
+
+      <div class="flex gap-2 mb-5 p-1 bg-slate-100 rounded-xl w-fit">
+        <button class="tab-btn on" id="ptab-inv" onclick="profTab('inv')">Investigations</button>
+        <button class="tab-btn" id="ptab-tx" onclick="profTab('tx')">Treatment</button>
+        <button class="tab-btn" id="ptab-notes" onclick="profTab('notes')">Notes</button>
+        <button class="tab-btn" id="ptab-info" onclick="profTab('info')">Full Info</button>
+      </div>
+
+      <div id="ptab-inv-c" class="space-y-3"></div>
+      <div id="ptab-tx-c" class="hidden space-y-3"></div>
+      <div id="ptab-notes-c" class="hidden space-y-3"></div>
+      <div id="ptab-info-c" class="hidden"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div id="pg-admin" class="pg">
+<div class="flex h-screen overflow-hidden">
+  <aside class="sidebar bg-slate-900 text-white flex flex-col p-3 gap-1 h-screen">
+    <div class="px-3 py-4 mb-4 border-b border-slate-800 pb-5">
+      <div class="font-black text-base text-white">NERV ADMIN</div>
+      <div class="text-[9px] font-bold uppercase tracking-wider text-slate-500 mt-1">Control Panel</div>
+    </div>
+    <div class="atab on" id="atab-ov" onclick="aTab('ov')">Overview</div>
+    <div class="atab" id="atab-dr" onclick="aTab('dr')">Doctor Accounts</div>
+    <div class="atab" id="atab-au" onclick="aTab('au')">Audit Trail</div>
+    <div class="border-t border-slate-800 pt-3 mt-auto"><div class="atab" style="color:#f87171" onclick="doLogout()"><span class="ms" style="font-size:16px">logout</span> Logout</div></div>
+  </aside>
+  <div class="flex-1 flex flex-col h-screen overflow-hidden">
+    <header class="bg-slate-950 text-white flex justify-between items-center px-6 py-3 h-14"><span class="font-black tracking-tight text-base">NERV 1.0 — ADMIN</span><span class="text-xs font-bold text-red-400 bg-red-900/30 px-3 py-1 rounded-full border border-red-800/50">Admin Session</span></header>
+    <div class="flex-1 overflow-y-auto p-5 bg-slate-900">
+      <div id="av-ov" class="space-y-4 text-white">
+        <h2 class="text-2xl font-black">System Overview</h2>
+        <div class="grid grid-cols-3 gap-4">
+          <div class="bg-slate-800 p-5 rounded-xl"><p class="text-xs text-slate-400 uppercase font-bold mb-1">Total Doctors</p><p class="text-3xl font-black" id="a-dc">3</p></div>
+          <div class="bg-slate-800 p-5 rounded-xl"><p class="text-xs text-slate-400 uppercase font-bold mb-1">Active Patients</p><p class="text-3xl font-black" id="a-pc">0</p></div>
+          <div class="bg-slate-800 p-5 rounded-xl"><p class="text-xs text-slate-400 uppercase font-bold mb-1">System Status</p><p class="text-xl font-black text-teal-400">Operational</p></div>
+        </div>
+      </div>
+      <div id="av-dr" class="hidden space-y-4 text-white">
+        <div class="flex items-center justify-between">
+          <h2 class="text-2xl font-black">Doctor Accounts</h2>
+          <button onclick="document.getElementById('ov-adddoc').classList.add('on')" class="bg-teal-600 text-white px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 hover:bg-teal-500"><span class="ms" style="font-size:18px">person_add</span>Create Account</button>
+        </div>
+        <div class="bg-slate-800 rounded-xl overflow-hidden">
+          <table class="w-full text-left text-sm">
+            <thead><tr class="border-b border-slate-700"><th class="px-4 py-3 text-[10px] font-black uppercase text-slate-400">Name</th><th class="px-4 py-3 text-[10px] font-black uppercase text-slate-400">Username</th><th class="px-4 py-3 text-[10px] font-black uppercase text-slate-400">Specialisation</th><th class="px-4 py-3 text-[10px] font-black uppercase text-slate-400">Status</th></tr></thead>
+            <tbody id="doc-tb" class="divide-y divide-slate-700"></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="av-au" class="hidden text-white space-y-4">
+        <h2 class="text-2xl font-black">Audit Trail</h2>
+        <div class="bg-slate-800 rounded-xl overflow-hidden"><div id="au-list" class="divide-y divide-slate-700 text-sm"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- OVERLAYS -->
+<div id="ov-dis" class="ov" onclick="ovBD(event,'ov-dis')">
+  <div class="mdl bg-white rounded-2xl shadow-2xl w-full max-w-lg mx-4 overflow-hidden max-h-[90vh] flex flex-col">
+    <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-3"><span class="ms">exit_to_app</span><div><p class="font-black">Patient Discharge</p><p class="text-[11px] text-slate-400">Select bed to discharge</p></div></div>
+      <button onclick="ovClose('ov-dis')" class="hover:bg-white/10 rounded-full p-1"><span class="ms">close</span></button>
+    </div>
+    <div class="p-5 overflow-y-auto flex-1">
+      <p class="text-[10px] font-black uppercase tracking-widest text-slate-500 mb-3">Occupied Beds</p>
+      <div id="dis-beds" class="space-y-3"></div>
+      <div class="pt-4 border-t border-slate-200 flex gap-3 mt-4">
+        <button onclick="ovClose('ov-dis')" class="flex-1 py-3 rounded-lg text-sm font-bold uppercase bg-slate-100 hover:bg-slate-200">Cancel</button>
+        <button id="dis-conf" disabled onclick="confirmDischarge()" class="flex-1 py-3 rounded-lg text-sm font-bold uppercase bg-teal-600 text-white opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2">
+          <span class="ms" style="font-size:18px">exit_to_app</span>Confirm &amp; Print
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="ov-notes" class="ov" onclick="ovBD(event,'ov-notes')">
+  <div class="mdl bg-white rounded-2xl shadow-2xl w-full max-w-3xl mx-4 max-h-[92vh] flex flex-col overflow-hidden">
+    <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-3"><span class="ms">note_add</span><div><p class="font-black">Add Notes / Investigations</p><p class="text-[11px] text-slate-400" id="notes-subtitle">Select patient bed</p></div></div>
+      <button onclick="ovClose('ov-notes')" class="hover:bg-white/10 rounded-full p-1"><span class="ms">close</span></button>
+    </div>
+    <div class="overflow-y-auto flex-1 p-5 space-y-5">
+      <div id="notes-step1">
+        <p class="text-[10px] font-black uppercase tracking-widest text-slate-500 mb-3">Select Patient Bed</p>
+        <div id="notes-bed-list" class="space-y-2"></div>
+      </div>
+
+      <div id="notes-step2" class="hidden space-y-5">
+        <div class="bg-teal-50 border border-teal-200 rounded-xl p-4 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-teal-700 flex items-center justify-center text-white font-black text-sm" id="nm-av">—</div>
+          <div><p class="font-black text-slate-900" id="nm-name">—</p><p class="text-[11px] text-slate-500" id="nm-sub">—</p></div>
+        </div>
+
+        <div>
+          <h4 class="font-black text-sm text-slate-900 mb-2 flex items-center gap-2"><span class="ms text-teal-600" style="font-size:18px">biotech</span>Investigations / Tests</h4>
+          <p class="text-[10px] font-black uppercase text-slate-400 mb-2">Click to add repeatable investigation rows</p>
+          <div id="nm-tgrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-3"></div>
+          <div id="nm-tcards" class="space-y-3"></div>
+          <p id="nm-no-t" class="text-[11px] text-slate-400 italic text-center py-2">No tests added.</p>
+        </div>
+
+        <div class="border-t border-slate-200 pt-4">
+          <h4 class="font-black text-sm text-slate-900 mb-3 flex items-center gap-2"><span class="ms text-teal-600" style="font-size:18px">medication</span>Treatment</h4>
+          <div class="flex gap-2 mb-3">
+            <input id="nm-tx-input" type="text" placeholder="Enter treatment in free text..." class="flex-1 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-teal-500"/>
+            <button onclick="addNmTreatment()" class="bg-teal-700 text-white px-4 rounded-lg text-xs font-black uppercase">Add</button>
+          </div>
+          <div id="nm-tx-list" class="list-lite text-sm"></div>
+        </div>
+
+        <div class="border-t border-slate-200 pt-4">
+          <h4 class="font-black text-sm text-slate-900 mb-3 flex items-center gap-2"><span class="ms text-teal-600" style="font-size:18px">description</span>Clinical Notes</h4>
+          <div class="flex gap-2 mb-3">
+            <textarea id="nm-note-input" rows="2" placeholder="Enter clinical note in free text..." class="flex-1 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-teal-500 resize-none"></textarea>
+            <button onclick="addNmClinicalNote()" class="bg-teal-700 text-white px-4 rounded-lg text-xs font-black uppercase self-start h-[42px]">Add</button>
+          </div>
+          <div id="nm-note-list" class="list-lite text-sm"></div>
+        </div>
+
+        <button onclick="saveNotes()" class="w-full bg-teal-700 text-white py-3 rounded-xl font-black text-sm uppercase tracking-wider hover:bg-teal-600 transition-colors flex items-center justify-center gap-2">
+          <span class="ms" style="font-size:18px">save</span>Save to Patient Record
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="ov-adddoc" class="ov" onclick="ovBD(event,'ov-adddoc')">
+  <div class="mdl bg-white rounded-2xl shadow-2xl w-full max-w-md mx-4">
+    <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+      <p class="font-black">Create Doctor Account</p>
+      <button onclick="ovClose('ov-adddoc')" class="hover:bg-white/10 rounded-full p-1"><span class="ms">close</span></button>
+    </div>
+    <div class="p-6 space-y-4">
+      <div><label class="text-[10px] font-black uppercase text-slate-500 block mb-1">Full Name</label><input id="dc-n" type="text" placeholder="Dr. Full Name" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-teal-500"/></div>
+      <div><label class="text-[10px] font-black uppercase text-slate-500 block mb-1">Username</label><input id="dc-u" type="text" placeholder="username" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-teal-500"/></div>
+      <div><label class="text-[10px] font-black uppercase text-slate-500 block mb-1">Password</label><input id="dc-p" type="password" placeholder="••••••••" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-teal-500"/></div>
+      <div><label class="text-[10px] font-black uppercase text-slate-500 block mb-1">Specialisation</label><input id="dc-s" type="text" placeholder="e.g. Consultant Neurologist" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-teal-500"/></div>
+      <button onclick="createDoc()" class="w-full bg-teal-700 text-white py-3 rounded-xl font-black text-sm uppercase hover:bg-teal-600 transition-colors">Create Account</button>
+    </div>
+  </div>
+</div>
+
+<!-- PRINT ZONE -->
+<div id="pzone">
+  <div style="font-family:'Inter',sans-serif;max-width:760px;margin:0 auto;color:#0f172a;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:16px;border-bottom:3px solid #0f172a;margin-bottom:18px;">
+      <div>
+        <div style="font-size:20px;font-weight:900;font-family:'Manrope',sans-serif;letter-spacing:-0.5px;">NERV 1.0</div>
+        <div style="font-size:12px;font-weight:700;color:#0d9488;margin-top:2px;">Department of Neurology, GMC Srinagar</div>
+        <div style="font-size:10px;color:#64748b;">Neurology Electronic Records Vault</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:1.5px;">Discharge Summary</div>
+        <div style="font-size:10px;color:#64748b;margin-top:5px;">Doc: <b id="p-dn"></b></div>
+        <div style="font-size:10px;color:#64748b;">Date: <b id="p-dt"></b></div>
+      </div>
+    </div>
+
+    <div style="background:#f8fafc;border-radius:10px;padding:14px;margin-bottom:14px;border:1px solid #e2e8f0;">
+      <div style="font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:2px;color:#64748b;margin-bottom:12px;">Patient Information</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+        <div><div style="font-size:9px;color:#64748b;text-transform:uppercase;">Name</div><div style="font-size:14px;font-weight:800;margin-top:2px;" id="p-nm">—</div></div>
+        <div><div style="font-size:9px;color:#64748b;text-transform:uppercase;">NERV ID</div><div style="font-size:14px;font-weight:800;margin-top:2px;" id="p-id">—</div></div>
+        <div><div style="font-size:9px;color:#64748b;text-transform:uppercase;">Bed</div><div style="font-size:14px;font-weight:800;margin-top:2px;" id="p-bd">—</div></div>
+        <div><div style="font-size:9px;color:#64748b;text-transform:uppercase;">Age / Sex</div><div style="font-size:12px;font-weight:600;margin-top:2px;" id="p-ag">—</div></div>
+        <div><div style="font-size:9px;color:#64748b;text-transform:uppercase;">PMJAY</div><div style="font-size:12px;font-weight:600;margin-top:2px;" id="p-pm">—</div></div>
+        <div><div style="font-size:9px;color:#64748b;text-transform:uppercase;">PIN</div><div style="font-size:12px;font-weight:600;margin-top:2px;" id="p-pin">—</div></div>
+      </div>
+      <div style="margin-top:10px;"><div style="font-size:9px;color:#64748b;text-transform:uppercase;">Address</div><div style="font-size:11px;font-weight:500;margin-top:2px;" id="p-ad">—</div></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
+      <div style="background:#f8fafc;border-radius:8px;padding:14px;border:1px solid #e2e8f0;">
+        <div style="font-size:9px;color:#64748b;text-transform:uppercase;margin-bottom:4px;">Consultant Incharge</div>
+        <div style="font-size:13px;font-weight:700;" id="p-cons">—</div>
+      </div>
+      <div style="background:#f8fafc;border-radius:8px;padding:14px;border:1px solid #e2e8f0;">
+        <div style="font-size:9px;color:#64748b;text-transform:uppercase;margin-bottom:4px;">Upper HOD</div>
+        <div style="font-size:13px;font-weight:700;" id="p-hod">—</div>
+      </div>
+    </div>
+
+    <div style="background:#f0fdf9;border-radius:10px;padding:16px;margin-bottom:14px;border:1px solid #86efac;">
+      <div style="font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:2px;color:#0d9488;margin-bottom:12px;">ICD-11 Diagnosis</div>
+      <div style="display:flex;align-items:flex-start;gap:12px;">
+        <div style="background:#0f172a;color:#fff;font-family:monospace;font-size:14px;font-weight:900;padding:6px 12px;border-radius:6px;white-space:nowrap;" id="p-ic">—</div>
+        <div><div style="font-size:14px;font-weight:800;" id="p-in">—</div><div style="font-size:11px;color:#475569;margin-top:3px;line-height:1.6;" id="p-id2">—</div><div style="font-size:10px;color:#0d9488;margin-top:3px;font-weight:600;" id="p-ip">—</div></div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
+      <div style="background:#f8fafc;border-radius:8px;padding:14px;border:1px solid #e2e8f0;"><div style="font-size:9px;color:#64748b;text-transform:uppercase;margin-bottom:4px;">Admission Date</div><div style="font-size:13px;font-weight:700;" id="p-ad2">—</div></div>
+      <div style="background:#f8fafc;border-radius:8px;padding:14px;border:1px solid #e2e8f0;"><div style="font-size:9px;color:#64748b;text-transform:uppercase;margin-bottom:4px;">Discharge Date</div><div style="font-size:13px;font-weight:700;" id="p-dd">—</div></div>
+    </div>
+
+    <div style="background:#f8fafc;border-radius:10px;padding:14px;margin-bottom:14px;border:1px solid #e2e8f0;">
+      <div style="font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:2px;color:#64748b;margin-bottom:8px;">History</div>
+      <div style="font-size:12px;color:#475569;line-height:1.7;" id="p-his">—</div>
+    </div>
+
+    <div style="background:#f8fafc;border-radius:10px;padding:14px;margin-bottom:14px;border:1px solid #e2e8f0;">
+      <div style="font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:2px;color:#64748b;margin-bottom:8px;">Examination</div>
+      <div style="font-size:12px;color:#475569;line-height:1.7;" id="p-exm">—</div>
+    </div>
+
+    <div style="background:#f8fafc;border-radius:10px;padding:14px;margin-bottom:14px;border:1px solid #e2e8f0;">
+      <div style="font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:2px;color:#64748b;margin-bottom:8px;">Provisional Diagnosis</div>
+      <div style="font-size:12px;color:#475569;line-height:1.7;" id="p-prv">—</div>
+    </div>
+
+    <div id="p-tests-sec" style="margin-bottom:14px;"></div>
+    <div id="p-tx-sec" style="margin-bottom:14px;"></div>
+    <div id="p-notes-sec" style="margin-bottom:14px;"></div>
+
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;padding-top:16px;border-top:1px solid #cbd5e1;">
+      <div><div style="font-size:11px;font-weight:700;color:#0d9488;">✓ ABDM Synced &amp; Verified</div><div style="font-size:9px;color:#64748b;margin-top:2px;" id="p-df">NERV 1.0 · GMC Srinagar</div></div>
+      <div style="text-align:right;"><div style="width:220px;border-top:1.5px solid #0f172a;padding-top:6px;font-size:9px;color:#64748b;">Consultant Neurologist</div><div style="font-size:9px;color:#94a3b8;margin-top:2px;">Dept. of Neurology, GMC Srinagar</div></div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"><div class="bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-3 border border-slate-700"><span class="ms msf text-teal-400" style="font-size:20px">check_circle</span><div><p class="text-sm font-bold" id="t-ttl">Done</p><p class="text-[11px] text-slate-400" id="t-msg"></p></div><button onclick="hideToast()" class="ml-3 hover:bg-white/10 rounded-full p-1"><span class="ms" style="font-size:16px">close</span></button></div></div>
+
+<script>
+let curRole='doctor', curUser='doctor', selIcdNode=null, regCtr=943, notesPatIdx=null, currentProfIdx=null, sf='all', selectedDateFilter='';
+const HOD_NAME='Prof. (Dr) Bashir A. Sanaie';
+const CONSULTANTS=['Dr Sheikh Hilal Ahmad','Dr Atif R. Kawoosa','Dr Tanveer Hassan'];
+
+const USERS={
+  doctor:{pass:'doctor123',role:'doctor',name:'Dr Sheikh Hilal Ahmad',spec:'Assistant Professor Neurology'},
+  atif:{pass:'atif123',role:'doctor',name:'Dr Atif R. Kawoosa',spec:'Assistant Professor Neurology'},
+  tanveer:{pass:'tanveer123',role:'doctor',name:'Dr Tanveer Hassan',spec:'Consultant Neurology'},
+  admin:{pass:'admin123',role:'admin',name:'Admin',spec:'System Administrator'}
+};
+
+let docAccounts=[
+  {name:'Dr Sheikh Hilal Ahmad',username:'doctor',spec:'Assistant Professor Neurology',status:'Active'},
+  {name:'Dr Atif R. Kawoosa',username:'atif',spec:'Assistant Professor Neurology',status:'Active'},
+  {name:'Dr Tanveer Hassan',username:'tanveer',spec:'Consultant Neurology',status:'Active'}
+];
+
+const ICD_ITEMS=[
+  {code:'8A00',name:'Ischaemic stroke',detail:'Cerebral infarction due to occlusion of cerebral vessels.',path:'Diseases of the nervous system › Cerebrovascular diseases'},
+  {code:'8A00.0',name:'Ischaemic stroke — cerebral artery thrombosis',detail:'Cerebral infarction due to in situ thrombosis.',path:'Diseases of the nervous system › Cerebrovascular diseases › Ischaemic stroke'},
+  {code:'8A05',name:'Intracerebral haemorrhage',detail:'Non-traumatic haemorrhage within brain parenchyma.',path:'Diseases of the nervous system › Cerebrovascular diseases'},
+  {code:'8A61.0',name:'Childhood absence epilepsy',detail:'Typical absences with 3Hz spike-wave EEG.',path:'Diseases of the nervous system › Epilepsy'},
+  {code:'8A63.0',name:'Convulsive status epilepticus',detail:'Generalised convulsive status epilepticus.',path:'Diseases of the nervous system › Epilepsy'},
+  {code:'8A20',name:'Parkinson disease',detail:'Progressive neurodegenerative disorder.',path:'Diseases of the nervous system › Movement disorders'},
+  {code:'8A20.0',name:'Parkinson disease — akinetic-rigid subtype',detail:'Predominantly akinetic-rigid presentation.',path:'Diseases of the nervous system › Movement disorders › Parkinson disease'},
+  {code:'8A45',name:'Multiple sclerosis',detail:'Chronic inflammatory demyelinating CNS disorder.',path:'Diseases of the nervous system › Demyelinating diseases'},
+  {code:'8B41',name:'Migraine',detail:'Recurrent moderate-severe headache disorder.',path:'Diseases of the nervous system › Headache disorders'},
+  {code:'8B44',name:'Trigeminal neuralgia',detail:'Electric-shock-like facial pain in trigeminal distribution.',path:'Diseases of the nervous system › Headache disorders'},
+  {code:'8C20',name:'Guillain-Barré syndrome',detail:'Acute immune-mediated polyradiculoneuropathy.',path:'Diseases of the nervous system › Peripheral neuropathies'},
+  {code:'8D80',name:'Myasthenia gravis',detail:'Autoimmune neuromuscular junction disorder.',path:'Diseases of the nervous system › Neuromuscular junction disorders'},
+  {code:'8A80',name:'Alzheimer disease',detail:'Progressive amyloid/tau neurodegeneration.',path:'Diseases of the nervous system › Dementia'},
+  {code:'8E04.0',name:'Anti-NMDA receptor encephalitis',detail:'Autoimmune encephalitis with psychiatric onset, seizures, dyskinesias.',path:'Diseases of the nervous system › Inflammatory CNS'},
+  {code:'8B60',name:'Amyotrophic lateral sclerosis',detail:'Combined upper and lower motor neuron disease.',path:'Diseases of the nervous system › Motor neuron diseases'}
+];
+
+const TEST_CATALOG=[
+  {id:'mri_brain',label:'MRI Brain',icon:'radiology',category:'Imaging'},
+  {id:'mri_spine',label:'MRI Spine',icon:'radiology',category:'Imaging'},
+  {id:'ct_brain',label:'CT Brain',icon:'radiology',category:'Imaging'},
+  {id:'ct_angio',label:'CT Angiography',icon:'device_hub',category:'Imaging'},
+  {id:'mra',label:'MR Angiography',icon:'device_hub',category:'Imaging'},
+  {id:'xray',label:'X-Ray',icon:'radiology',category:'Imaging'},
+  {id:'eeg',label:'EEG',icon:'monitor_heart',category:'Other'},
+  {id:'emg_ncv',label:'EMG / NCV',icon:'electrical_services',category:'Other'},
+  {id:'echo',label:'2D Echocardiography',icon:'favorite',category:'Other'},
+  {id:'ecg',label:'12-lead ECG',icon:'monitor_heart',category:'Other'},
+  {id:'cbc',label:'CBC / Haemogram',icon:'labs',category:'Blood'},
+  {id:'coag',label:'Coagulation Profile',icon:'labs',category:'Blood'},
+  {id:'lft_kft',label:'LFT / KFT',icon:'labs',category:'Blood'},
+  {id:'glucose',label:'Blood Glucose / HbA1c',icon:'labs',category:'Blood'},
+  {id:'thyroid',label:'Thyroid Profile',icon:'labs',category:'Blood'},
+  {id:'csf',label:'CSF Analysis',icon:'science',category:'Other'},
+  {id:'other',label:'Other Investigation',icon:'add_circle',category:'Other'}
+];
+
+let testRowCounter=0;
+let addedTests=[];
+let nmTests=[];
+let nmTreatments=[];
+let nmClinicalNotes=[];
+let disPatientIdx=null;
+
+function ymdToday(){const d=new Date(); return d.toISOString().slice(0,10);}
+function fmtDate(d){if(!d)return '—'; try{return new Date(d).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});}catch(e){return d;}}
+function fmtShortDate(d){if(!d)return '—'; try{return new Date(d).toLocaleDateString('en-GB',{day:'2-digit',month:'short'});}catch(e){return d;}}
+function initials(name){return (name||'—').split(' ').filter(Boolean).map(w=>w[0]).join('').slice(0,2).toUpperCase()||'—';}
+function normUser(v){return (v||'').trim().toLowerCase();}
+function ageFromDob(dob){if(!dob)return ''; const d=new Date(dob); const t=new Date(); let age=t.getFullYear()-d.getFullYear(); const m=t.getMonth()-d.getMonth(); if(m<0||(m===0&&t.getDate()<d.getDate())) age--; return age>0?String(age):'';}
+function showToast(ttl,msg){document.getElementById('t-ttl').textContent=ttl;document.getElementById('t-msg').textContent=msg;document.getElementById('toast').style.display='block';clearTimeout(window.__tt);window.__tt=setTimeout(hideToast,5000);}
+function hideToast(){document.getElementById('toast').style.display='none';}
+
+function selRole(r){
+  curRole=r;
+  document.getElementById('role-doc').classList.toggle('sel',r==='doctor');
+  document.getElementById('role-adm').classList.toggle('sel',r==='admin');
+}
+
+function doLogin(){
+  const u=normUser(document.getElementById('l-user').value);
+  const p=(document.getElementById('l-pass').value||'').trim();
+  const err=document.getElementById('l-err');
+  const usr=USERS[u];
+
+  if(!u||!p){
+    err.textContent='Please enter username and password.';
+    err.classList.remove('hidden');
+    return;
+  }
+  if(!usr||usr.pass!==p){
+    err.textContent='Invalid credentials. Try doctor / doctor123 or admin / admin123';
+    err.classList.remove('hidden');
+    return;
+  }
+  if(curRole==='admin' && usr.role!=='admin'){
+    err.textContent='This account does not have admin privileges.';
+    err.classList.remove('hidden');
+    return;
+  }
+  if(curRole==='doctor' && usr.role!=='doctor'){
+    err.textContent='This account does not have doctor access.';
+    err.classList.remove('hidden');
+    return;
+  }
+
+  err.classList.add('hidden');
+  curUser=u;
+  auditLog.unshift({action:`User "${u}" logged in as ${curRole}`,by:u,time:'Just now',type:'SYSTEM'});
+
+  if(usr.role==='admin' && curRole==='admin'){
+    showPage('admin');
+    aTab('ov');
+    renderDocs();
+    renderAudit();
+    return;
+  }
+
+  document.getElementById('hdr-role').textContent=usr.spec||'Doctor (Neurology)';
+  document.getElementById('hdr-av').textContent=initials(usr.name);
+  showPage('dash');
+  refreshDash();
+}
+
+function doLogout(){
+  showPage('land');
+  document.getElementById('l-user').value='';
+  document.getElementById('l-pass').value='';
+  document.getElementById('l-err').classList.add('hidden');
+  curRole='doctor';
+  selRole('doctor');
+}
+
+function showPage(p){
+  document.querySelectorAll('.pg').forEach(el=>el.classList.remove('on'));
+  document.getElementById('pg-'+p).classList.add('on');
+}
+
+function sw(v){
+  ['dash','reg','logs'].forEach(x=>{
+    document.getElementById('vw-'+x).classList.remove('on');
+    const nl=document.getElementById('nl-'+x); if(nl) nl.classList.remove('on');
+  });
+  document.getElementById('vw-'+v).classList.add('on');
+  const nl=document.getElementById('nl-'+v); if(nl) nl.classList.add('on');
+  if(v==='reg') initReg();
+  if(v==='dash') refreshDash();
+  if(v==='logs') renderLogs();
+}
+
+function toggleDistrictOther(){
+  const wrap=document.getElementById('district-other-wrap');
+  wrap.classList.toggle('hidden-soft',document.getElementById('r-district').value!=='Other');
+}
+function togglePinOther(){
+  const wrap=document.getElementById('pin-other-wrap');
+  wrap.classList.toggle('hidden-soft',document.getElementById('r-pin').value!=='Other');
+}
+
+function getFullName(){
+  return [document.getElementById('r-fname').value.trim(),document.getElementById('r-mname').value.trim(),document.getElementById('r-lname').value.trim()].filter(Boolean).join(' ');
+}
+function getDistrict(){
+  const d=document.getElementById('r-district').value;
+  return d==='Other'?document.getElementById('r-district-other').value.trim():d;
+}
+function getPin(){
+  const p=document.getElementById('r-pin').value;
+  return p==='Other'?document.getElementById('r-pin-other').value.trim():p;
+}
+function buildAddress(){
+  return [
+    document.getElementById('r-house').value.trim(),
+    document.getElementById('r-village').value.trim(),
+    document.getElementById('r-tehsil').value.trim(),
+    getDistrict(),
+    getPin()
+  ].filter(Boolean).join(', ');
+}
+
+function genId(){return 'N1-'+new Date().getFullYear()+'-'+String(regCtr).padStart(5,'0');}
+function currentDoctorName(){return USERS[curUser]?.name || 'Dr Sheikh Hilal Ahmad';}
+function activePatients(){return pts.map((p,i)=>({p,i})).filter(x=>!x.p.discharged);}
+
+function updPrev(){
+  document.getElementById('pv-id').textContent=document.getElementById('rid').textContent;
+  document.getElementById('pv-name').textContent=getFullName()||'—';
+  document.getElementById('pv-bed').textContent=document.getElementById('r-bed').value||'—';
+  document.getElementById('pv-cons').textContent=document.getElementById('r-consultant').value||'—';
+  document.getElementById('pv-pin').textContent=getPin()||'—';
+  document.getElementById('pv-icd').textContent=selIcdNode?(selIcdNode.code||selIcdNode.name):'—';
+  document.getElementById('pv-tests').textContent=addedTests.length;
+}
+
+function initReg(){
+  document.getElementById('rid').textContent=genId();
+  renderRegTestGrid();
+  renderRegTests();
+  updPrev();
+  const tb=document.getElementById('rrec');
+  tb.innerHTML=pts.slice().reverse().filter(p=>!p.discharged).slice(0,5).map(p=>`<tr class="hover:bg-slate-50"><td class="px-3 py-2.5 font-medium">${p.name}</td><td class="px-3 py-2.5 font-mono text-xs">${p.uhid}</td><td class="px-3 py-2.5 font-mono text-xs">${p.bed}</td><td class="px-3 py-2.5"><span class="badge-blue">${p.status}</span></td></tr>`).join('');
+}
+
+function icdSearch(q){
+  const list=document.getElementById('icd-list');
+  if(!q.trim()){list.innerHTML='<div class="px-4 py-10 text-center text-sm text-slate-400">Search above to find ICD-11 diagnoses</div>';return;}
+  const ql=q.toLowerCase();
+  const hits=ICD_ITEMS.filter(n=>n.code.toLowerCase().includes(ql)||n.name.toLowerCase().includes(ql)||(n.detail||'').toLowerCase().includes(ql)).slice(0,30);
+  if(!hits.length){list.innerHTML='<div class="px-4 py-6 text-center text-sm text-slate-400">No matching diagnoses found.</div>';return;}
+  list.innerHTML=hits.map(n=>`
+    <div class="icd-row ${selIcdNode&&selIcdNode.code===n.code?'picked':''}" onclick="icdPick('${n.code}')">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex-1">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-mono text-[11px] font-black px-1.5 py-0.5 rounded border bg-teal-50 text-teal-700 border-teal-200">${n.code}</span>
+            <span class="text-sm font-bold text-slate-900">${n.name}</span>
+          </div>
+          <p class="text-[10px] text-slate-500 mt-0.5 leading-relaxed">${n.detail||''}</p>
+          <p class="text-[10px] text-slate-400 mt-0.5">${n.path||''}</p>
+        </div>
+      </div>
+    </div>`).join('');
+}
+function icdPick(code){
+  selIcdNode=ICD_ITEMS.find(x=>x.code===code)||null;
+  showIcdSel();
+  updPrev();
+}
+function showIcdSel(){
+  if(!selIcdNode)return;
+  document.getElementById('icd-sc').textContent=selIcdNode.code||'';
+  document.getElementById('icd-sn').textContent=selIcdNode.name||'';
+  document.getElementById('icd-sd').textContent=selIcdNode.detail||'';
+  document.getElementById('icd-sp').textContent=selIcdNode.path?('Path: '+selIcdNode.path):'';
+  document.getElementById('icd-sel').classList.remove('hidden');
+}
+function clrIcd(){
+  selIcdNode=null;
+  document.getElementById('icd-sel').classList.add('hidden');
+  document.getElementById('icd-q').value='';
+  document.getElementById('icd-list').innerHTML='<div class="px-4 py-10 text-center text-sm text-slate-400">Search above to find ICD-11 diagnoses</div>';
+  updPrev();
+}
+
+function categoryClass(cat){
+  if(cat==='Imaging')return 'inv-imaging';
+  if(cat==='Blood')return 'inv-blood';
+  return 'inv-other';
+}
+function testMeta(id){return TEST_CATALOG.find(t=>t.id===id)||{label:id,icon:'labs',category:'Other'};}
+function newTestEntry(id){
+  const meta=testMeta(id);
+  return {rowId:'tr'+(++testRowCounter),testId:id,customName:'',date:ymdToday(),status:'',report:'',category:meta.category};
+}
+function renderRegTestGrid(){
+  const g=document.getElementById('tgrid');
+  g.innerHTML=TEST_CATALOG.map(t=>`<button onclick="addRegTest('${t.id}')" class="ttile text-left"><span class="ms" style="font-size:16px">${t.icon}</span><span class="flex-1 leading-tight">${t.label}</span></button>`).join('');
+}
+function renderNmTestGrid(){
+  const g=document.getElementById('nm-tgrid');
+  g.innerHTML=TEST_CATALOG.map(t=>`<button onclick="addNmTest('${t.id}')" class="ttile text-left"><span class="ms" style="font-size:16px">${t.icon}</span><span class="flex-1 leading-tight">${t.label}</span></button>`).join('');
+}
+function addRegTest(id){addedTests.push(newTestEntry(id)); renderRegTests(); updPrev();}
+function addNmTest(id){nmTests.push(newTestEntry(id)); renderNmTests();}
+function renderTestRows(arr, ctx){
+  return arr.map((r,idx)=>{
+    const meta=testMeta(r.testId);
+    const label=r.testId==='other'?(r.customName||'Other Investigation'):meta.label;
+    return `<div class="border border-slate-200 rounded-xl overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-2.5 bg-slate-50 border-b border-slate-200">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="ms text-teal-600" style="font-size:16px">${meta.icon}</span>
+          <span class="text-sm font-bold">${label}</span>
+          <span class="inv-tag ${categoryClass(r.category)}">${r.category}</span>
+        </div>
+        <button onclick="${ctx==='reg'?'removeRegTest':'removeNmTest'}(${idx})" class="text-red-400 rounded hover:bg-red-50 p-0.5"><span class="ms" style="font-size:16px">delete</span></button>
+      </div>
+      <div class="px-4 pb-4 pt-3 bg-white space-y-3">
+        ${r.testId==='other' ? `
+          <div>
+            <label class="text-[9px] font-black uppercase tracking-wider text-slate-500 block mb-1">Other Test Name</label>
+            <input type="text" value="${r.customName||''}" onchange="${ctx==='reg'?'updateRegTestField':'updateNmTestField'}(${idx},'customName',this.value)" placeholder="Enter custom investigation name" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-teal-500"/>
+          </div>`:''}
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-[9px] font-black uppercase tracking-wider text-slate-500 block mb-1">Date</label>
+            <input type="date" value="${r.date||''}" onchange="${ctx==='reg'?'updateRegTestField':'updateNmTestField'}(${idx},'date',this.value)" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-teal-500"/>
+          </div>
+          <div>
+            <label class="text-[9px] font-black uppercase tracking-wider text-slate-500 block mb-1">Result</label>
+            <select onchange="${ctx==='reg'?'updateRegTestField':'updateNmTestField'}(${idx},'status',this.value)" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-teal-500">
+              <option value="">Select</option>
+              ${['Ordered','Pending','Completed','Normal','Abnormal','Inconclusive'].map(s=>`<option value="${s}" ${r.status===s?'selected':''}>${s}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="text-[9px] font-black uppercase tracking-wider text-slate-500 block mb-1">Report / Findings</label>
+          <textarea rows="3" onchange="${ctx==='reg'?'updateRegTestField':'updateNmTestField'}(${idx},'report',this.value)" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-teal-500 resize-none" placeholder="Impression, values, radiology report, comments...">${r.report||''}</textarea>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function updateRegTestField(i,f,v){ if(addedTests[i]) addedTests[i][f]=v; }
+function updateNmTestField(i,f,v){ if(nmTests[i]) nmTests[i][f]=v; }
+function removeRegTest(i){ addedTests.splice(i,1); renderRegTests(); updPrev(); }
+function removeNmTest(i){ nmTests.splice(i,1); renderNmTests(); }
+function renderRegTests(){
+  const c=document.getElementById('tcards');
+  const no=document.getElementById('no-t');
+  c.innerHTML=renderTestRows(addedTests,'reg');
+  no.style.display=addedTests.length?'none':'block';
+}
+function renderNmTests(){
+  const c=document.getElementById('nm-tcards');
+  const no=document.getElementById('nm-no-t');
+  c.innerHTML=renderTestRows(nmTests,'nm');
+  no.style.display=nmTests.length?'none':'block';
+}
+
+function renderNmTreatmentList(){
+  const box=document.getElementById('nm-tx-list');
+  if(!nmTreatments.length){ box.innerHTML='<div class="text-slate-400 text-sm italic">No treatment entries added.</div>'; return; }
+  box.innerHTML=nmTreatments.map((t,i)=>`
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <div class="text-sm font-semibold text-slate-800">${t.text}</div>
+        <div class="text-[11px] text-slate-500">${fmtDate(t.date)}</div>
+      </div>
+      <button onclick="removeNmTreatment(${i})" class="text-red-500 hover:bg-red-50 rounded p-1"><span class="ms" style="font-size:16px">delete</span></button>
+    </div>
+  `).join('');
+}
+function addNmTreatment(){
+  const inp=document.getElementById('nm-tx-input');
+  const val=inp.value.trim();
+  if(!val)return;
+  nmTreatments.push({text:val,date:ymdToday()});
+  inp.value='';
+  renderNmTreatmentList();
+}
+function removeNmTreatment(i){ nmTreatments.splice(i,1); renderNmTreatmentList(); }
+
+function renderNmClinicalList(){
+  const box=document.getElementById('nm-note-list');
+  if(!nmClinicalNotes.length){ box.innerHTML='<div class="text-slate-400 text-sm italic">No clinical notes added.</div>'; return; }
+  box.innerHTML=nmClinicalNotes.map((n,i)=>`
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <div class="text-sm text-slate-800">${n.text}</div>
+        <div class="text-[11px] text-slate-500">${fmtDate(n.date)}</div>
+      </div>
+      <button onclick="removeNmClinicalNote(${i})" class="text-red-500 hover:bg-red-50 rounded p-1"><span class="ms" style="font-size:16px">delete</span></button>
+    </div>
+  `).join('');
+}
+function addNmClinicalNote(){
+  const inp=document.getElementById('nm-note-input');
+  const val=inp.value.trim();
+  if(!val)return;
+  nmClinicalNotes.push({text:val,date:ymdToday()});
+  inp.value='';
+  renderNmClinicalList();
+}
+function removeNmClinicalNote(i){ nmClinicalNotes.splice(i,1); renderNmClinicalList(); }
+
+let pts=[];
+let auditLog=[{action:'System initialized',by:'system',time:'Today',type:'SYSTEM'}];
+
+function clearRegForm(){
+  ['r-fname','r-mname','r-lname','r-dob','r-ph','r-pmjay','r-house','r-village','r-tehsil','r-district-other','r-pin-other','r-history','r-exam','r-prov','r-admit','r-notes'].forEach(id=>{const el=document.getElementById(id); if(el) el.value='';});
+  document.getElementById('r-sex').value='';
+  document.getElementById('r-district').value='';
+  document.getElementById('r-pin').value='';
+  document.getElementById('r-bed').value='';
+  document.getElementById('r-ref').value='';
+  document.getElementById('r-consultant').value=CONSULTANTS.includes(currentDoctorName())?currentDoctorName():'';
+  toggleDistrictOther();
+  togglePinOther();
+  selIcdNode=null;
+  document.getElementById('icd-sel').classList.add('hidden');
+  document.getElementById('icd-q').value='';
+  document.getElementById('icd-list').innerHTML='<div class="px-4 py-10 text-center text-sm text-slate-400">Search above to find ICD-11 diagnoses</div>';
+  addedTests=[];
+  renderRegTests();
+  renderRegTestGrid();
+  document.getElementById('rid').textContent=genId();
+  updPrev();
+}
+
+function saveReg(){
+  const name=getFullName();
+  const bed=document.getElementById('r-bed').value;
+  const dob=document.getElementById('r-dob').value;
+  const sex=document.getElementById('r-sex').value;
+  const admit=document.getElementById('r-admit').value||ymdToday();
+  const consultant=document.getElementById('r-consultant').value;
+  const district=getDistrict();
+  const pin=getPin();
+  if(!name)return showToast('Missing','Please enter patient name.');
+  if(!bed)return showToast('Missing','Please select a bed.');
+  if(!consultant)return showToast('Missing','Please select consultant incharge.');
+  if(!selIcdNode)return showToast('Missing','Please select an ICD-11 diagnosis.');
+
+  const age=ageFromDob(dob);
+  const ageSex=[age?age+' Y':'',sex].filter(Boolean).join(', ');
+  const uhid=genId();
+
+  const p={
+    firstName:document.getElementById('r-fname').value.trim(),
+    middleName:document.getElementById('r-mname').value.trim(),
+    lastName:document.getElementById('r-lname').value.trim(),
+    name,
+    uhid,
+    dob,
+    sex,
+    age,
+    ageSex:ageSex||'—',
+    phone:document.getElementById('r-ph').value.trim(),
+    pmjay:document.getElementById('r-pmjay').value.trim(),
+    houseNo:document.getElementById('r-house').value.trim(),
+    village:document.getElementById('r-village').value.trim(),
+    tehsil:document.getElementById('r-tehsil').value.trim(),
+    district,
+    pin,
+    address:buildAddress(),
+    history:document.getElementById('r-history').value.trim(),
+    examination:document.getElementById('r-exam').value.trim(),
+    provisionalDiagnosis:document.getElementById('r-prov').value.trim(),
+    icdCode:selIcdNode.code,
+    icdName:selIcdNode.name,
+    icdDetail:selIcdNode.detail||'',
+    icdPath:selIcdNode.path||'',
+    admission:fmtDate(admit),
+    admittedAt:admit,
+    bed,
+    referralSource:document.getElementById('r-ref').value,
+    consultant,
+    hod:HOD_NAME,
+    intakeNotes:document.getElementById('r-notes').value.trim(),
+    investigations:JSON.parse(JSON.stringify(addedTests)),
+    treatments:[],
+    clinicalNotes:[],
+    status:'Active',
+    discharged:false
+  };
+
+  pts.push(p);
+  regCtr++;
+  auditLog.unshift({action:`${uhid} (${name}) registered`,by:curUser,time:'Just now',type:'ADMISSION'});
+  clearRegForm();
+  initReg();
+  refreshDash();
+  showToast('Registered','Patient registered successfully.');
+  sw('dash');
+}
+
+function refreshDash(){
+  const ap=activePatients();
+  const n=ap.length;
+  const occ=Math.round((n/20)*100);
+  document.getElementById('s-tot').textContent=n;
+  document.getElementById('s-occ').textContent='Occupancy: '+occ+'%';
+  document.getElementById('cap-bar').style.width=occ+'%';
+  document.getElementById('occ-txt').textContent=n+'/20';
+  document.getElementById('occ-bar').style.width=occ+'%';
+  document.getElementById('ct-cnt').textContent=n+' patients';
+  document.getElementById('a-pc').textContent=n;
+  renderCensus();
+  renderLogs();
+}
+const STATUS_COLOR={Active:'badge-blue',Stable:'badge-green',Monitoring:'badge-gray',Critical:'badge-red',Discharged:'badge-gray'};
+
+function renderCensus(){
+  const tb=document.getElementById('ct-body');
+  const rows=activePatients();
+  if(!rows.length){
+    tb.innerHTML='<tr><td colspan="5" class="px-4 py-10 text-center text-sm text-slate-400">No patients registered yet.</td></tr>';
+    return;
+  }
+  tb.innerHTML=rows.map(({p,i})=>{
+    const sc=STATUS_COLOR[p.status]||'badge-gray';
+    return `<tr class="hover:bg-slate-50 cursor-pointer transition-colors" onclick="openProfile(${i})">
+      <td class="px-4 py-3.5">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-slate-900 flex items-center justify-center text-white text-xs font-black">${initials(p.name)}</div>
+          <div><p class="font-bold text-sm text-slate-900">${p.name}</p><p class="text-[10px] text-slate-500">${p.uhid} · ${p.ageSex}</p></div>
+        </div>
+      </td>
+      <td class="px-4 py-3.5"><span class="font-mono text-sm font-bold text-slate-600 bg-slate-100 px-2 py-1 rounded">${p.bed}</span></td>
+      <td class="px-4 py-3.5">
+        <div class="flex flex-col gap-0.5">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="font-mono text-[10px] font-black px-1.5 py-0.5 rounded border bg-teal-50 text-teal-700 border-teal-200">${p.icdCode}</span>
+            <span class="text-xs font-bold text-slate-900">${p.icdName}</span>
+          </div>
+          <p class="text-[10px] text-slate-500">${(p.icdDetail||'').slice(0,70)}${(p.icdDetail||'').length>70?'…':''}</p>
+        </div>
+      </td>
+      <td class="px-4 py-3.5"><span class="${sc}">${p.status}</span></td>
+      <td class="px-4 py-3.5 text-right"><span class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-teal-50 text-teal-700 text-[10px] font-bold"><span class="ms msf" style="font-size:14px">check_circle</span>Synced</span></td>
+    </tr>`;
+  }).join('');
+}
+
+function renderLogs(){
+  const el=document.getElementById('log-list');
+  const tm={ADMISSION:'badge-green',SYSTEM:'badge-gray',ALERT:'badge-red'};
+  el.innerHTML=auditLog.map(l=>`<div class="px-4 py-3 flex items-center gap-3"><span class="ms text-slate-400" style="font-size:18px">${l.type==='ADMISSION'?'person_check':l.type==='ALERT'?'warning':'sync'}</span><div class="flex-1"><p class="text-sm font-bold">${l.action}</p><p class="text-[10px] text-slate-400">By ${l.by} — ${l.time}</p></div><span class="${tm[l.type]||'badge-gray'}">${l.type}</span></div>`).join('');
+}
+
+function openProfile(idx){
+  currentProfIdx=idx;
+  const p=pts[idx];
+  showPage('profile');
+  document.getElementById('prof-breadcrumb').textContent=p.name;
+  document.getElementById('prof-av').textContent=initials(p.name);
+  document.getElementById('prof-name').textContent=p.name;
+  document.getElementById('prof-sub').textContent=(p.ageSex||'—')+' · Admitted '+(p.admission||'—');
+  document.getElementById('prof-id').textContent=p.uhid;
+  document.getElementById('prof-bed').textContent=p.bed;
+  document.getElementById('prof-admit').textContent=p.admission||'—';
+  document.getElementById('prof-pmjay').textContent=p.pmjay||'N/A';
+  document.getElementById('prof-pin').textContent=p.pin||'—';
+  document.getElementById('prof-consultant').textContent=p.consultant||'—';
+  document.getElementById('prof-hod').textContent=p.hod||HOD_NAME;
+  document.getElementById('prof-prov').textContent=p.provisionalDiagnosis||'—';
+  const sb=document.getElementById('prof-status-badge'); sb.className=STATUS_COLOR[p.status]||'badge-gray'; sb.textContent=p.status||'Active';
+  document.getElementById('prof-icd-code').textContent=p.icdCode||'';
+  document.getElementById('prof-icd-name').textContent=p.icdName||'';
+  document.getElementById('prof-icd-detail').textContent=p.icdDetail||'';
+  document.getElementById('prof-icd-path').textContent=p.icdPath?('Path: '+p.icdPath):'';
+  profTab('inv');
+}
+
+function profTab(t){
+  ['inv','tx','notes','info'].forEach(x=>{
+    document.getElementById('ptab-'+x+'-c').classList.add('hidden');
+    document.getElementById('ptab-'+x).classList.remove('on');
+  });
+  document.getElementById('ptab-'+t+'-c').classList.remove('hidden');
+  document.getElementById('ptab-'+t).classList.add('on');
+  const p=pts[currentProfIdx]; if(!p) return;
+  if(t==='inv') renderProfTests(p);
+  if(t==='tx') renderProfTx(p);
+  if(t==='notes') renderProfNotes(p);
+  if(t==='info') renderProfInfo(p);
+}
+
+function renderProfTests(p){
+  const c=document.getElementById('ptab-inv-c');
+  const arr=p.investigations||[];
+  if(!arr.length){
+    c.innerHTML='<div class="card p-8 text-center text-slate-400 text-sm">No investigations recorded yet.<br/><button onclick="openNotesModal(currentProfIdx)" class="mt-3 text-teal-700 font-bold text-sm hover:underline">Add investigations →</button></div>';
+    return;
+  }
+  c.innerHTML=`<div class="card overflow-hidden"><div class="overflow-x-auto"><table class="w-full text-left">
+    <thead><tr class="bg-slate-50 border-b border-slate-200">
+      <th class="px-4 py-3 text-[10px] font-black uppercase text-slate-500">Date</th>
+      <th class="px-4 py-3 text-[10px] font-black uppercase text-slate-500">Investigation</th>
+      <th class="px-4 py-3 text-[10px] font-black uppercase text-slate-500">Category</th>
+      <th class="px-4 py-3 text-[10px] font-black uppercase text-slate-500">Result</th>
+      <th class="px-4 py-3 text-[10px] font-black uppercase text-slate-500">Findings</th>
+    </tr></thead>
+    <tbody class="divide-y divide-slate-100 text-sm">
+      ${arr.map(r=>{
+        const meta=testMeta(r.testId);
+        const name=r.testId==='other'?(r.customName||'Other Investigation'):meta.label;
+        return `<tr class="hover:bg-slate-50">
+          <td class="px-4 py-3">${fmtDate(r.date)}</td>
+          <td class="px-4 py-3 font-bold">${name}</td>
+          <td class="px-4 py-3"><span class="inv-tag ${categoryClass(r.category)}">${r.category}</span></td>
+          <td class="px-4 py-3">${r.status||'—'}</td>
+          <td class="px-4 py-3 text-slate-600">${r.report||'—'}</td>
+        </tr>`;
+      }).join('')}
+    </tbody></table></div></div>`;
+}
+function renderProfTx(p){
+  const c=document.getElementById('ptab-tx-c');
+  const arr=p.treatments||[];
+  if(!arr.length){
+    c.innerHTML='<div class="card p-8 text-center text-slate-400 text-sm">No treatment recorded yet.<br/><button onclick="openNotesModal(currentProfIdx)" class="mt-3 text-teal-700 font-bold text-sm hover:underline">Add treatment →</button></div>';
+    return;
+  }
+  c.innerHTML=`<div class="card overflow-hidden"><div class="overflow-x-auto"><table class="w-full text-left">
+    <thead><tr class="bg-slate-50 border-b border-slate-200"><th class="px-4 py-3 text-[10px] font-black uppercase text-slate-500">Date</th><th class="px-4 py-3 text-[10px] font-black uppercase text-slate-500">Treatment</th></tr></thead>
+    <tbody class="divide-y divide-slate-100 text-sm">${arr.map(r=>`<tr><td class="px-4 py-3">${fmtDate(r.date)}</td><td class="px-4 py-3 font-medium">${r.text}</td></tr>`).join('')}</tbody>
+  </table></div></div>`;
+}
+function renderProfNotes(p){
+  const c=document.getElementById('ptab-notes-c');
+  const arr=p.clinicalNotes||[];
+  c.innerHTML=(arr.length?arr.map(n=>`<div class="card p-4"><p class="text-[11px] text-slate-400 mb-1">${fmtDate(n.date)}</p><p class="text-sm text-slate-700 leading-relaxed">${n.text}</p></div>`).join(''):'<div class="card p-8 text-center text-slate-400 text-sm">No clinical notes yet.</div>')
+    +`<div class="card p-4 bg-slate-50"><p class="text-[10px] font-black uppercase text-slate-500 mb-2">Clinical Intake Notes</p><p class="text-sm text-slate-700">${p.intakeNotes||'—'}</p></div>`;
+}
+function renderProfInfo(p){
+  const c=document.getElementById('ptab-info-c');
+  c.innerHTML=`<div class="card p-5 grid grid-cols-1 md:grid-cols-2 gap-5">
+    ${[
+      ['Full Name',p.name],['NERV ID',p.uhid],['Age / Sex',p.ageSex||'—'],['Bed',p.bed],['Admission',p.admission||'—'],
+      ['PMJAY',p.pmjay||'N/A'],['Address',p.address||'—'],['District',p.district||'—'],['PIN Code',p.pin||'—'],
+      ['Consultant Incharge',p.consultant||'—'],['Upper HOD',p.hod||HOD_NAME],['Referral Source',p.referralSource||'—'],
+      ['History',p.history||'—'],['Examination',p.examination||'—'],['Provisional Diagnosis',p.provisionalDiagnosis||'—']
+    ].map(([l,v])=>`<div><p class="text-[10px] font-black uppercase text-slate-400 mb-1">${l}</p><p class="text-sm font-bold text-slate-900">${v}</p></div>`).join('')}
+  </div>`;
+}
+
+function openNotesModal(idx){
+  nmTests=[]; nmTreatments=[]; nmClinicalNotes=[];
+  renderNmTestGrid();
+  renderNmTests();
+  renderNmTreatmentList();
+  renderNmClinicalList();
+  document.getElementById('nm-tx-input').value='';
+  document.getElementById('nm-note-input').value='';
+  if(idx!==undefined && idx!==null){
+    showNotesStep2(idx);
+  } else {
+    notesPatIdx=null;
+    document.getElementById('notes-step1').classList.remove('hidden');
+    document.getElementById('notes-step2').classList.add('hidden');
+    document.getElementById('notes-subtitle').textContent='Select patient bed';
+    const bl=document.getElementById('notes-bed-list');
+    const rows=activePatients();
+    bl.innerHTML=!rows.length?'<p class="text-sm text-slate-400 text-center py-6">No active patients.</p>':rows.map(({p,i})=>`<div class="bc" onclick="showNotesStep2(${i})"><div class="flex items-center gap-3"><span class="font-mono font-black text-lg bg-slate-100 px-3 py-1 rounded-lg text-slate-700">${p.bed}</span><div><p class="font-bold text-sm">${p.name}</p><p class="text-[10px] text-slate-500">${p.uhid}</p></div></div></div>`).join('');
+  }
+  document.getElementById('ov-notes').classList.add('on');
+}
+
+function showNotesStep2(idx){
+  notesPatIdx=idx;
+  const p=pts[idx];
+  document.getElementById('notes-step1').classList.add('hidden');
+  document.getElementById('notes-step2').classList.remove('hidden');
+  document.getElementById('notes-subtitle').textContent=p.name+' · '+p.bed;
+  document.getElementById('nm-av').textContent=initials(p.name);
+  document.getElementById('nm-name').textContent=p.name;
+  document.getElementById('nm-sub').textContent=p.uhid+' · '+p.bed+' · '+(p.ageSex||'—');
+  renderNmTestGrid(); renderNmTests(); renderNmTreatmentList(); renderNmClinicalList();
+}
+
+function saveNotes(){
+  if(notesPatIdx===null)return;
+  const p=pts[notesPatIdx];
+  if(nmTests.length) p.investigations.push(...JSON.parse(JSON.stringify(nmTests)));
+  if(nmTreatments.length) p.treatments.push(...JSON.parse(JSON.stringify(nmTreatments)));
+  if(nmClinicalNotes.length) p.clinicalNotes.push(...JSON.parse(JSON.stringify(nmClinicalNotes)));
+  auditLog.unshift({action:`Notes/tests added for ${p.name} (${p.bed})`,by:curUser,time:'Just now',type:'SYSTEM'});
+  ovClose('ov-notes');
+  if(currentProfIdx===notesPatIdx) profTab('inv');
+  refreshDash();
+  showToast('Saved','Patient notes and investigations saved.');
+}
+
+function tSD(){document.getElementById('sdrop').classList.toggle('on');}
+function setSF(ev,t,l,ico){
+  sf=t;
+  selectedDateFilter='';
+  document.getElementById('sf-lbl').textContent=l;
+  document.getElementById('sf-icon').textContent=ico;
+  document.querySelectorAll('.sfc').forEach(c=>{c.classList.remove('bg-teal-700','text-white'); c.classList.add('bg-slate-800','text-slate-300');});
+  if(ev && ev.currentTarget){
+    ev.currentTarget.classList.add('bg-teal-700','text-white');
+    ev.currentTarget.classList.remove('bg-slate-800','text-slate-300');
+  }
+  document.getElementById('date-opts').classList.toggle('hidden',t!=='date');
+  document.getElementById('shint').textContent={all:'Search all patient fields.',icd:'ICD code or diagnosis name.',pmjay:'PMJAY beneficiary number.',id:'Patient ID or UHID.',pin:'Search by PIN code.',date:'Select date range.'}[t]||'Search.';
+}
+function doDateF(range,label){
+  selectedDateFilter=range;
+  document.getElementById('sf-lbl').textContent=label;
+  runSearch(document.getElementById('sinp').value||'');
+}
+function datePasses(p){
+  if(!selectedDateFilter) return true;
+  if(!p.admittedAt) return false;
+  const ad=new Date(p.admittedAt);
+  const now=new Date();
+  if(selectedDateFilter==='week'){ const wk=new Date(); wk.setDate(now.getDate()-7); return ad>=wk; }
+  if(selectedDateFilter==='month'){ return ad.getMonth()===now.getMonth() && ad.getFullYear()===now.getFullYear(); }
+  if(selectedDateFilter==='year'){ return ad.getFullYear()===now.getFullYear(); }
+  return true;
+}
+function runSearch(q){
+  const rd=document.getElementById('sres');
+  const ql=(q||'').trim().toLowerCase();
+  let res=pts.filter(p=>{
+    if(sf==='date') return datePasses(p);
+    if(sf==='icd') return (p.icdCode||'').toLowerCase().includes(ql)||(p.icdName||'').toLowerCase().includes(ql);
+    if(sf==='pmjay') return (p.pmjay||'').toLowerCase().includes(ql);
+    if(sf==='id') return (p.uhid||'').toLowerCase().includes(ql);
+    if(sf==='pin') return (p.pin||'').toLowerCase().includes(ql);
+    return !ql || [p.name,p.uhid,p.icdCode,p.icdName,p.pmjay,p.pin,p.address].join(' ').toLowerCase().includes(ql);
+  });
+  if(sf!=='date' && selectedDateFilter) res=res.filter(datePasses);
+  rd.innerHTML=!res.length?'<div class="px-4 py-3 text-xs text-slate-400">No patients found.</div>':res.map(p=>`<div class="px-4 py-3 hover:bg-slate-800 cursor-pointer border-b border-slate-800 last:border-0" onclick="document.getElementById('sdrop').classList.remove('on');openProfile(${pts.indexOf(p)})"><p class="text-xs font-bold text-white">${p.name}</p><p class="text-[10px] text-slate-400">${p.uhid} · ${p.bed} · PIN ${p.pin||'—'} · <span class="font-mono">${p.icdCode}</span> ${p.icdName}</p></div>`).join('');
+}
+document.addEventListener('click',e=>{const wrap=document.getElementById('swrap'); if(wrap && !wrap.contains(e.target)) document.getElementById('sdrop').classList.remove('on');});
+
+function openDischarge(){
+  disPatientIdx=null;
+  const bl=document.getElementById('dis-beds');
+  const rows=activePatients();
+  bl.innerHTML=!rows.length?'<p class="text-sm text-slate-400 text-center py-6">No patients currently admitted.</p>':rows.map(({p,i})=>`<div class="bc" id="dbc-${i}" onclick="selectDischarge(${i})"><div class="flex items-center justify-between"><div class="flex items-center gap-3"><span class="font-mono font-black text-lg bg-slate-100 px-3 py-1 rounded-lg text-slate-700">${p.bed}</span><div><p class="font-bold text-sm">${p.name}</p><p class="text-[10px] text-slate-500">${p.uhid} · ${p.ageSex}</p><p class="text-[10px] text-teal-700 font-semibold mt-0.5">${p.icdCode} — ${p.icdName}</p></div></div><div class="w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center" id="dchk-${i}"><span class="ms msf text-white hidden" style="font-size:14px">check</span></div></div></div>`).join('');
+  const btn=document.getElementById('dis-conf'); btn.disabled=true; btn.classList.add('opacity-40');
+  document.getElementById('ov-dis').classList.add('on');
+}
+function selectDischarge(i){
+  activePatients().forEach((_,j)=>{
+    const c=document.getElementById('dbc-'+j), chk=document.getElementById('dchk-'+j);
+    if(c)c.classList.remove('sel');
+    if(chk){chk.style.background='';chk.style.borderColor='';chk.querySelector('span').classList.add('hidden');}
+  });
+  const c=document.getElementById('dbc-'+i), chk=document.getElementById('dchk-'+i);
+  if(c)c.classList.add('sel');
+  if(chk){chk.style.background='#0d9488';chk.style.borderColor='#0d9488';chk.querySelector('span').classList.remove('hidden');}
+  disPatientIdx=activePatients()[i].i;
+  const btn=document.getElementById('dis-conf'); btn.disabled=false; btn.classList.remove('opacity-40');
+}
+
+function renderPrintInvestigations(p){
+  if(!(p.investigations||[]).length) return '';
+  return `<div style="background:#f8fafc;border-radius:10px;padding:16px;margin-bottom:14px;border:1px solid #e2e8f0;">
+    <div style="font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:2px;color:#64748b;margin-bottom:10px;">Investigations Performed</div>
+    <table style="width:100%;border-collapse:collapse;">
+      <thead><tr style="background:#f1f5f9;">
+        <th style="padding:6px 10px;text-align:left;font-size:9px;font-weight:900;text-transform:uppercase;color:#64748b;">Date</th>
+        <th style="padding:6px 10px;text-align:left;font-size:9px;font-weight:900;text-transform:uppercase;color:#64748b;">Investigation</th>
+        <th style="padding:6px 10px;text-align:left;font-size:9px;font-weight:900;text-transform:uppercase;color:#64748b;">Category</th>
+        <th style="padding:6px 10px;text-align:left;font-size:9px;font-weight:900;text-transform:uppercase;color:#64748b;">Result</th>
+        <th style="padding:6px 10px;text-align:left;font-size:9px;font-weight:900;text-transform:uppercase;color:#64748b;">Findings</th>
+      </tr></thead>
+      <tbody>
+        ${(p.investigations||[]).map(r=>{
+          const meta=testMeta(r.testId);
+          const name=r.testId==='other'?(r.customName||'Other Investigation'):meta.label;
+          const col=r.category==='Imaging'?'#1d4ed8':r.category==='Blood'?'#15803d':'#6d28d9';
+          return `<tr style="border-bottom:1px solid #e2e8f0;">
+            <td style="padding:6px 10px;font-size:11px;">${fmtDate(r.date)}</td>
+            <td style="padding:6px 10px;font-size:11px;font-weight:700;">${name}</td>
+            <td style="padding:6px 10px;font-size:11px;color:${col};font-weight:700;">${r.category}</td>
+            <td style="padding:6px 10px;font-size:11px;">${r.status||'—'}</td>
+            <td style="padding:6px 10px;font-size:11px;color:#475569;">${r.report||'—'}</td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table>
+  </div>`;
+}
+function renderPrintTreatments(p){
+  if(!(p.treatments||[]).length) return '';
+  return `<div style="background:#f8fafc;border-radius:10px;padding:16px;margin-bottom:14px;border:1px solid #e2e8f0;">
+    <div style="font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:2px;color:#64748b;margin-bottom:10px;">Treatment</div>
+    <table style="width:100%;border-collapse:collapse;">
+      <thead><tr style="background:#f1f5f9;"><th style="padding:6px 10px;text-align:left;font-size:9px;font-weight:900;text-transform:uppercase;color:#64748b;">Date</th><th style="padding:6px 10px;text-align:left;font-size:9px;font-weight:900;text-transform:uppercase;color:#64748b;">Treatment</th></tr></thead>
+      <tbody>${(p.treatments||[]).map(r=>`<tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:6px 10px;font-size:11px;">${fmtDate(r.date)}</td><td style="padding:6px 10px;font-size:11px;">${r.text}</td></tr>`).join('')}</tbody>
+    </table>
+  </div>`;
+}
+function renderPrintClinicalNotes(p){
+  if(!(p.clinicalNotes||[]).length) return '';
+  return `<div style="background:#f8fafc;border-radius:10px;padding:16px;margin-bottom:14px;border:1px solid #e2e8f0;">
+    <div style="font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:2px;color:#64748b;margin-bottom:10px;">Clinical Notes</div>
+    <table style="width:100%;border-collapse:collapse;">
+      <thead><tr style="background:#f1f5f9;"><th style="padding:6px 10px;text-align:left;font-size:9px;font-weight:900;text-transform:uppercase;color:#64748b;">Date</th><th style="padding:6px 10px;text-align:left;font-size:9px;font-weight:900;text-transform:uppercase;color:#64748b;">Note</th></tr></thead>
+      <tbody>${(p.clinicalNotes||[]).map(r=>`<tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:6px 10px;font-size:11px;">${fmtDate(r.date)}</td><td style="padding:6px 10px;font-size:11px;">${r.text}</td></tr>`).join('')}</tbody>
+    </table>
+  </div>`;
+}
+
+function confirmDischarge(){
+  if(disPatientIdx===null)return;
+  const p=pts[disPatientIdx];
+  const now=new Date();
+  const ds=now.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+  const dn='DSC-'+now.getFullYear()+String(now.getMonth()+1).padStart(2,'0')+'-'+Math.floor(Math.random()*9000+1000);
+
+  document.getElementById('p-dn').textContent=dn;
+  document.getElementById('p-dt').textContent=ds;
+  document.getElementById('p-df').textContent='Doc: '+dn+' · NERV 1.0 · GMC Srinagar';
+  document.getElementById('p-nm').textContent=p.name;
+  document.getElementById('p-id').textContent=p.uhid;
+  document.getElementById('p-bd').textContent=p.bed;
+  document.getElementById('p-ag').textContent=p.ageSex||'—';
+  document.getElementById('p-pm').textContent=p.pmjay||'N/A';
+  document.getElementById('p-pin').textContent=p.pin||'—';
+  document.getElementById('p-ad').textContent=p.address||'—';
+  document.getElementById('p-cons').textContent=p.consultant||'—';
+  document.getElementById('p-hod').textContent=p.hod||HOD_NAME;
+  document.getElementById('p-ic').textContent=p.icdCode||'—';
+  document.getElementById('p-in').textContent=p.icdName||'—';
+  document.getElementById('p-id2').textContent=p.icdDetail||'—';
+  document.getElementById('p-ip').textContent=p.icdPath?('Path: '+p.icdPath):'—';
+  document.getElementById('p-ad2').textContent=p.admission||'—';
+  document.getElementById('p-dd').textContent=ds;
+  document.getElementById('p-his').textContent=p.history||'—';
+  document.getElementById('p-exm').textContent=p.examination||'—';
+  document.getElementById('p-prv').textContent=p.provisionalDiagnosis||'—';
+  document.getElementById('p-tests-sec').innerHTML=renderPrintInvestigations(p);
+  document.getElementById('p-tx-sec').innerHTML=renderPrintTreatments(p);
+  document.getElementById('p-notes-sec').innerHTML=renderPrintClinicalNotes(p);
+
+  p.discharged=true;
+  p.status='Discharged';
+
+  auditLog.unshift({action:`${p.name} (${p.bed}) discharged`,by:curUser,time:'Just now',type:'SYSTEM'});
+  ovClose('ov-dis');
+  refreshDash();
+
+  const pz=document.getElementById('pzone');
+  pz.style.display='block';
+  setTimeout(()=>{window.print(); pz.style.display='none';},200);
+  showToast('Discharged','Discharge summary prepared and sent to print.');
+}
+
+function ovClose(id){document.getElementById(id).classList.remove('on');}
+function ovBD(e,id){if(e.target===document.getElementById(id))ovClose(id);}
+
+function aTab(t){
+  ['ov','dr','au'].forEach(x=>{document.getElementById('atab-'+x).classList.remove('on');document.getElementById('av-'+x).classList.add('hidden');});
+  document.getElementById('atab-'+t).classList.add('on');
+  document.getElementById('av-'+t).classList.remove('hidden');
+  if(t==='dr') renderDocs();
+  if(t==='au') renderAudit();
+}
+function renderDocs(){
+  const tb=document.getElementById('doc-tb');
+  tb.innerHTML=docAccounts.map(d=>`<tr><td class="px-4 py-3">${d.name}</td><td class="px-4 py-3 font-mono text-slate-300">${d.username}</td><td class="px-4 py-3 text-slate-300">${d.spec}</td><td class="px-4 py-3"><span class="badge-green">${d.status}</span></td></tr>`).join('');
+  document.getElementById('a-dc').textContent=docAccounts.length;
+}
+function renderAudit(){
+  const el=document.getElementById('au-list');
+  el.innerHTML=auditLog.map(l=>`<div class="px-4 py-3 flex items-center gap-3"><span class="text-slate-400 text-xs w-32 shrink-0">${l.time}</span><span class="flex-1 text-sm">${l.action}</span><span class="text-xs text-slate-400">by ${l.by}</span></div>`).join('');
+}
+function createDoc(){
+  const n=document.getElementById('dc-n').value.trim();
+  const u=normUser(document.getElementById('dc-u').value);
+  const p=document.getElementById('dc-p').value.trim();
+  const s=document.getElementById('dc-s').value.trim();
+  if(!n||!u||!p||!s)return showToast('Missing','Fill all doctor account fields.');
+  if(USERS[u])return showToast('Exists','Username already exists.');
+  USERS[u]={pass:p,role:'doctor',name:n,spec:s};
+  docAccounts.push({name:n,username:u,spec:s,status:'Active'});
+  ['dc-n','dc-u','dc-p','dc-s'].forEach(id=>document.getElementById(id).value='');
+  ovClose('ov-adddoc');
+  renderDocs();
+  auditLog.unshift({action:`Doctor account created: ${u} (${n})`,by:'admin',time:'Just now',type:'SYSTEM'});
+  showToast('Created','Doctor account created successfully.');
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  selRole('doctor');
+  clearRegForm();
+  refreshDash();
+  renderDocs();
+  renderAudit();
+});
+</script>
+</body>
+</html>
